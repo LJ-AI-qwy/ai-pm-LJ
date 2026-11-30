@@ -76,7 +76,7 @@ flowchart LR
   - 选位助手：`https://media-slot-picker-29651.app.workbuddy.host/?sharecode=XKUM6OO7NV`
   - 客户管理台：`https://media-crm.app.workbuddy.host/?sharecode=WLG2YP3R6M`
 - **A Demo 录屏（首版，2026-11-30）**：`demo/项目A_Demo_2026-11-30.mkv`（4:28 / 1280×720 / 无章节标记；未达 3:00±15 与 1080p，按首版留存、不冒充定稿）
-- **GitHub 仓库**：`https://github.com/LJ-AI-qwy/ai-pm-LJ`（首版已 push，`main` = `7da3282`）
+- **GitHub 仓库**：`https://github.com/LJ-AI-qwy/ai-pm-LJ`（首版已 push，`main` 分支）
 - **C 管道**：`.项目C_最小闭环.ref/`（线下口径计算层 + Dify 9 节点脚本；样例种子 `20261129` 可复现，三 CSV sha256 逐字节一致）
 - **填写表 / 回收核算工作法**：已固化为技能 `form-recycle-audit`（用户级）
 
@@ -90,7 +90,7 @@ flowchart LR
 |---|---|
 | 已闭合 | 四份 Case Study 成稿；A 五表回收闭合 + 访谈验证 31/31；A/B Rubric 自评（A 76.7 缺口回填抬档 / B 83.3）；C 下钻 84/84 + 干预率 0/12 本人判定；D 闭环卡；数据台账 v2 含 C/D |
 | 已闭合（新增） | A 缺口表回收 34/34：采纳率 4 条（对照人工历史决策、弱对照、不给单一总值）、失败案例 3 条、工时 5 项；本人确认（②）与同行交叉评（③）11-30 闭合（梁洁独立评，51/51）；本人确认愿意公开评分人署名（梁洁/覃伟艺） |
-| 未实测 / 本人动作 | A 成本为积分账单、不提供 token 与单价；换模型对照未做；D 前瞻式 T08 与上线监控未做；A Demo 录屏首版已入仓（4:28 / 1280×720 / 无章节标记，未达 3:00±15 与 1080p）；GitHub 首版已 push 至 `https://github.com/LJ-AI-qwy/ai-pm-LJ.git`（`main` = `7da3282`）；另两个 Demo、大厂拆解正文待本人 |
+| 未实测 / 本人动作 | A 成本为积分账单、不提供 token 与单价；换模型对照未做；D 前瞻式 T08 与上线监控未做；A Demo 录屏首版已入仓（4:28 / 1280×720 / 无章节标记，未达 3:00±15 与 1080p）；GitHub 首版已 push 至 `https://github.com/LJ-AI-qwy/ai-pm-LJ.git`（`main` 分支）；另两个 Demo、大厂拆解正文待本人 |
 | 边界 | C 的 0/12 分母是同一场景重复 4 轮、不是 12 类情况；0% ≠ 归因充分；轨迹为编排固定 3 步、非自主推理。A 的 18/18 是一个客户的点位全选、不是采纳率。 |
 
 **投递判定**：暂不投。放行四条件 ①②③ 已闭合、④ 六项产出物未齐备。四条不做（阈值 / K / 裁判口径 / 扩字段）持续冻结。

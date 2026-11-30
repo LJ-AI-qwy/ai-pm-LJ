@@ -1,0 +1,11 @@
+# 本地运行产物
+__pycache__/
+*.pyc
+*.tmp
+.tmp_log/
+# 敏感数据：个人 token、原始未脱敏数据不入库
+**/access_token.txt
+**/*未脱敏*
+# 编辑器/系统
+.DS_Store
+Thumbs.db

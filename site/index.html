@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>覃伟艺 · 广告场景 × AI 应用 PM 作品集</title>
+<style>
+  :root{
+    --ink:#1a2440; --ink2:#3d4a63; --muted:#6b7690; --line:#e2e7f0;
+    --bg:#f7f9fc; --card:#ffffff; --accent:#2f5bd7; --accent-soft:#eaf0ff;
+    --green:#1e8a5b; --green-soft:#e7f6ee; --amber:#b26a00; --amber-soft:#fff4e0;
+    --red:#c0392b; --shadow:0 1px 2px rgba(20,30,60,.05),0 8px 28px rgba(20,30,60,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* HERO */
+  header{background:linear-gradient(150deg,#12224a 0%,#1d3a7a 60%,#2f5bd7 140%);color:#fff;padding:64px 0 56px}
+  header .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+  .eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#9fb6f0;font-weight:600}
+  h1{font-size:40px;line-height:1.2;margin:14px 0 8px;font-weight:750;letter-spacing:-.02em}
+  h1 span{color:#bcd0ff}
+  .role{font-size:19px;color:#dbe5ff;font-weight:500;margin-bottom:22px}
+  .lede{font-size:16px;color:#cfdcf7;max-width:660px;line-height:1.8}
+  .lede b{color:#fff}
+  .hero-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}
+  .hero-stats div{border-left:2px solid rgba(255,255,255,.28);padding-left:14px}
+  .hero-stats .n{font-size:23px;font-weight:750;color:#fff;display:block;line-height:1.2}
+  .hero-stats .l{font-size:12px;color:#a9bdf0;margin-top:4px}
+  .badge-self{border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:16px 18px;font-size:13px;color:#dbe5ff;max-width:230px;line-height:1.7;background:rgba(255,255,255,.06)}
+  .badge-self strong{color:#fff;display:block;margin-bottom:6px;font-size:14px}
+
+  /* LADDER */
+  .ladder{background:#fff;border-bottom:1px solid var(--line)}
+  .ladder .wrap{padding:22px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ladder .t{font-size:13px;color:var(--muted);font-weight:600;margin-right:6px}
+  .step{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--ink2)}
+  .step i{width:26px;height:26px;border-radius:7px;background:var(--accent-soft);color:var(--accent);
+    font-style:normal;font-weight:750;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .step small{font-weight:400;color:var(--muted)}
+  .arw{color:#b9c3d6;font-size:16px}
+
+  /* SECTION */
+  section{padding:46px 0 6px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
+  .sec-h h2{font-size:23px;letter-spacing:-.01em}
+  .sec-h p{font-size:13px;color:var(--muted)}
+
+  /* CARDS */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+  .card.c2::before{background:#6b46c1}.card.c3::before{background:#0e8a86}.card.c4::before{background:#c2560a}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .card h3{font-size:19px;letter-spacing:-.01em}
+  .card h3 em{font-style:normal;color:var(--muted);font-weight:500;font-size:14px}
+  .tag{font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap}
+  .tag.solid{background:var(--accent-soft);color:var(--accent)}
+  .c2 .tag.solid{background:#f0eaff;color:#6b46c1}
+  .c3 .tag.solid{background:#e3f6f5;color:#0e8a86}
+  .c4 .tag.solid{background:#fff0e4;color:#c2560a}
+  .row{display:grid;grid-template-columns:52px 1fr;gap:10px;margin:10px 0;font-size:14px}
+  .row .k{color:var(--muted);font-weight:600;font-size:12px;padding-top:2px}
+  .row .v{color:var(--ink2)}
+  .metrics{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .metric{background:#f4f7fd;border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+  .metric b{display:block;font-size:16px;color:var(--ink);line-height:1.2}
+  .metric span{font-size:11px;color:var(--muted)}
+  .hook{background:#f8faff;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:11px 13px;margin-top:14px;font-size:13px;color:var(--ink2)}
+  .c2 .hook{background:#faf8ff;border-color:#6b46c1}.c3 .hook{background:#f6fdfc;border-color:#0e8a86}.c4 .hook{background:#fff9f4;border-color:#c2560a}
+  .hook b{color:var(--ink)}
+  .caution{margin-top:12px;font-size:12px;color:var(--amber);background:var(--amber-soft);border-radius:8px;padding:9px 11px}
+
+  /* STATUS */
+  .status{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;margin:40px 0 10px;box-shadow:var(--shadow)}
+  .status h2{font-size:20px;margin-bottom:6px}
+  .status .sub{font-size:13px;color:var(--muted);margin-bottom:18px}
+  .status-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .st-box{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .st-box h4{font-size:13px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .dot.g{background:var(--green)}.dot.a{background:var(--amber)}.dot.r{background:var(--red)}
+  .st-box ul{list-style:none;font-size:13px;color:var(--ink2)}
+  .st-box li{padding:3px 0 3px 15px;position:relative}
+  .st-box li::before{content:"·";position:absolute;left:2px;color:var(--muted)}
+
+  footer{background:#12224a;color:#a9bdf0;padding:28px 0;margin-top:44px;font-size:12px;line-height:1.9}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  footer b{color:#fff}
+  footer a{color:#bcd0ff;text-decoration:none;word-break:break-all}
+
+  @media(max-width:760px){
+    header .wrap{grid-template-columns:1fr}.badge-self{max-width:none}
+    .grid,.status-grid{grid-template-columns:1fr}
+    h1{font-size:31px}
+  }
+  @media print{
+    body{background:#fff}
+    header{background:#12224a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,.status{box-shadow:none;break-inside:avoid}
+    section{padding-top:24px}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Portfolio · 广告场景 × AI 应用 PM</div>
+      <h1>覃伟艺 <span>/ Wei Yi Qin</span></h1>
+      <div class="role">4 年广告传媒 / 市场业务 → AI 应用 · 大模型 PM</div>
+      <p class="lede">我不做通用 AI，只做<b>广告投放链条上的 AI 产品</b>：从「该投哪里」（选位助手）到「凭什么这么建议」（RAG 知识库）、「投完怎么办」（复盘 Agent）、「做得好不好」（评测体系）。四个项目长在同一个真实业务场景里，<b>能复算、敢标缺口</b>。</p>
+      <div class="hero-stats">
+        <div><span class="n">4</span><span class="l">成稿 Case Study</span></div>
+        <div><span class="n">200</span><span class="l">行独立人评（A）</span></div>
+        <div><span class="n">+6.5</span><span class="l">受控对照涨分（B）</span></div>
+        <div><span class="n">0/12</span><span class="l">人工干预（C）</span></div>
+      </div>
+    </div>
+    <div class="badge-self">
+      <strong>证据链优先 · 诚实边界</strong>
+      所有数字来自可回溯的冻结快照；未实测项写「未实测 + 原因」，不拿估算冒充实测。当前处于内容成稿阶段，投递判定为「暂不投」——见下方状态栏。
+    </div>
+  </div>
+</header>
+
+<div class="ladder">
+  <div class="wrap">
+    <span class="t">能力阶梯</span>
+    <span class="step"><i>A</i>选位助手 <small>该投哪里</small></span><span class="arw">→</span>
+    <span class="step"><i>B</i>RAG 知识库 <small>凭什么建议</small></span><span class="arw">→</span>
+    <span class="step"><i>C</i>复盘 Agent <small>投完怎么办</small></span><span class="arw">→</span>
+    <span class="step"><i>D</i>评测体系 <small>做得好不好</small></span>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-h"><h2>四个项目</h2><p>每个项目先给结论，再给证据；数字均可回溯</p></div>
+    <div class="grid">
+
+      <!-- A -->
+      <article class="card c1">
+        <div class="card-top">
+          <h3>项目 A · 媒体选位助手 <em>（线上产品）</em></h3>
+          <span class="tag solid">选位 / 数据口径</span>
+        </div>
+        <div class="row"><span class="k">问题</span><span class="v">线下点位散在台账里，客户只能问销售、口径不一；空档无权威来源、线索断链。</span></div>
+        <div class="row"><span class="k">方案</span><span class="v">先定口径再补数据：话术层先修、权限收敛为能力位 + 角色模板、AI 方案按四段结构生成。</span></div>
+        <div class="metrics">
+          <div class="metric"><b>4.480</b><span>50×4 维人评均分</span></div>
+          <div class="metric"><b>7.7%</b><span>无答案率 1/13</span></div>
+          <div class="metric"><b>913–1303ms</b><span>首字延迟（4 次实测）</span></div>
+          <div class="metric"><b>682</b><span>线上点位</span></div>
+        </div>
+        <div class="row"><span class="k">决策</span><span class="v">「点位命中度只有 3.000」我没有改维度——输入无小区字段、共用点位池，是数据区分度不足，不是模型差。</span></div>
+        <div class="hook"><b>钩子：</b>评测立住了，效果数据已补——采纳率 4 条对照人工历史决策（弱对照、不给单一总值）、失败案例 3 条、工时 5 项；token 单价仍标「未实测 + 原因」，不夸大。</div>
+        <div class="caution">边界：仅 1 条真实客户路径（可信度 C 级），18/18 是单点位全选动作、不是采纳率。</div>
+      </article>
+
+      <!-- B -->
+      <article class="card c2">
+        <div class="card-top">
+          <h3>项目 B · 广告点位 RAG 知识库</h3>
+          <span class="tag solid">RAG / 评测</span>
+        </div>
+        <div class="row"><span class="k">问题</span><span class="v">跨 8 份文档 / 48 项目翻数据；答不出时仍敢承诺「数据 100% 准确」。</span></div>
+        <div class="row"><span class="k">方案</span><span class="v">按项目整块切分 + hybrid 检索 + 题类路由 + L1–L4 防护，验收从「裁判打分」换成「断言过没过」。</span></div>
+        <div class="metrics">
+          <div class="metric"><b>22.5→29.0</b><span>受控 +6.5（唯一变量=分块）</span></div>
+          <div class="metric"><b>−62%</b><span>上下文 1394→537 字</span></div>
+          <div class="metric"><b>1/5→5/5</b><span>合规断言</span></div>
+          <div class="metric"><b>0</b><span>编造句</span></div>
+        </div>
+        <div class="row"><span class="k">决策</span><span class="v">召回率两版都是 1.00，我没换模型/调阈值/加 Top-K——涨分来自「找回来的块更干净」。</span></div>
+        <div class="hook"><b>钩子：</b>阈值 / K / 裁判口径 / 扩字段四条省事路径全被实测否决，写进「不做」。</div>
+        <div class="caution">边界：机器跑批与人工五档判分（终值 70%）是两套 harness，不混用；≤2 分差不当结论。</div>
+      </article>
+
+      <!-- C -->
+      <article class="card c3">
+        <div class="card-top">
+          <h3>项目 C · 投放复盘 Agent</h3>
+          <span class="tag solid">Agent / 工作流</span>
+        </div>
+        <div class="row"><span class="k">问题</span><span class="v">线下社区媒体没有点击，硬套线上 CTR 指标「数字真、逻辑假」；结论要不要人改、改几次，没人量过。</span></div>
+        <div class="row"><span class="k">方案</span><span class="v">9 节点 Dify 工作流：代码算线下指标、LLM 判异常、异常才下钻归因、模板拼报告，全程可审计。</span></div>
+        <div class="metrics">
+          <div class="metric"><b>84/84</b><span>下钻独立复算一致</span></div>
+          <div class="metric"><b>21 组</b><span>GATE×advertiser</span></div>
+          <div class="metric"><b>0/12</b><span>人工干预（4 轮 12 步）</span></div>
+          <div class="metric"><b>4 应用</b><span>节点下沉 Dify</span></div>
+        </div>
+        <div class="row"><span class="k">决策</span><span class="v">Agent 挂「工作流当工具」静默失效（200 + 有 thought 但全空）——做对照实验后改显式编排，换可审计，不假装自主推理。</span></div>
+        <div class="hook"><b>钩子：</b>把「决策→取数→归因」显式编排成可审计节点，并首次量出人工干预率。</div>
+        <div class="caution">边界：0/12 分母是同一场景重复 4 轮，不是 12 类情况；0% ≠ 归因充分；轨迹为编排固定 3 步，非自主推理。</div>
+      </article>
+
+      <!-- D -->
+      <article class="card c4">
+        <div class="card-top">
+          <h3>项目 D · 评测体系 / 质量中台</h3>
+          <span class="tag solid">评测 / 流程</span>
+        </div>
+        <div class="row"><span class="k">问题</span><span class="v">能做出 RAG/Agent，却答不清「怎么算好」：同配置三次跑批差 5 分，换裁判口径 5 题翻档。</span></div>
+        <div class="row"><span class="k">方案</span><span class="v">把「好不好」拆成可复算的确定性断言，拿项目 B 跑完五步：建集→口径对齐→出报告→提改进→复测。</span></div>
+        <div class="metrics">
+          <div class="metric"><b>Po=1 / κ=1</b><span>20 题双人重标</span></div>
+          <div class="metric"><b>0</b><span>共同误判</span></div>
+          <div class="metric"><b>22.5→29.0</b><span>复测有变化</span></div>
+          <div class="metric"><b>50 题</b><span>四层评测集</span></div>
+        </div>
+        <div class="row"><span class="k">决策</span><span class="v">验收挂断言不挂总分——召回率两版都 1.00 仍涨 6.5 分；四条省事路径全被否决。</span></div>
+        <div class="hook"><b>钩子：</b>这是 PM 与调参侠的分界线：先定义「好」，再让改进可复算。</div>
+        <div class="caution">边界：本轮是回顾式闭环；前瞻式 T08（先定目标值再改）与上线监控未做，不冒充。</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="status">
+      <h2>证据链状态 · 诚实清单</h2>
+      <p class="sub">这份作品集处于「内容全部成稿、尚未放行投递」阶段。下面是什么已闭合、什么仍缺——不掩盖。</p>
+      <div class="status-grid">
+        <div class="st-box">
+          <h4><span class="dot g"></span>已闭合</h4>
+          <ul>
+            <li>四份 Case Study 八段成稿（A/B/C/D），逐段可回溯</li>
+            <li>A 五张效果表全部回收闭合；访谈 2 条 + 验证 10 份 / 41 人</li>
+            <li>A/B 六维 Rubric 自评：A 单份/整份 76.7（缺口回填后由 73.3 抬档）、B 单份 83.3 / 整份 73.3（≥70 过线）</li>
+            <li>C 真实下钻 84/84 复算 + 干预率 0/12 本人判定回收</li>
+            <li>D 五步闭环卡；项目数据台账成件</li>
+          </ul>
+        </div>
+        <div class="st-box">
+          <h4><span class="dot a"></span>未齐 / 本人素材</h4>
+          <ul>
+            <li>A 采纳率 4 条 / 失败案例 3 条 / 工时 5 项已于 11-30 回收闭合（34/34）；CR-02 的 18/18 是点位全选率、留白</li>
+            <li>A 成本：账单为积分制、不提供 token 与单价，如实标未实测</li>
+            <li>A 本人确认（②）与同行交叉评（③）已于 11-30 闭合（梁洁独立评，51/51）——B 的②③于 11-16 闭合、不挪用</li>
+            <li>A Demo 首版录屏已入仓（4:28 / 720p / 无章节标记，非 3:00 定稿）；可跑入口需本人登录态</li>
+            <li>官网 / PDF、GitHub 仓库、大厂产品拆解（本页为官网首版）</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:13px 16px;background:var(--red-soft,#fdecea);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:13px;color:#8a2b20">
+        <b>投递判定：暂不投。</b> 放行四条件①②③已闭合，④ 六项产出物尚未齐备。四条不做（不调阈值 / 不调 K / 不改裁判口径 / 不扩字段）持续冻结——这是证据链可信的根，不是待办。
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b>覃伟艺 · AI 应用 / 大模型 PM 作品集</b><br>
+      广告场景 × AI 应用 · 四项目能力阶梯 · 证据链可复算<br>
+      本页所有数字来自四份 Case Study 卷首卡与冻结快照；未实测项均写原因，无估算冒充实测。
+    </div>
+    <div>
+      <b>可运行入口（2026-11-17 实测 200，需本人登录态）</b><br>
+      选位助手：<a href="https://media-slot-picker-29651.app.workbuddy.host/?sharecode=XKUM6OO7NV">media-slot-picker · sharecode=XKUM6OO7NV</a><br>
+      客户管理台：<a href="https://media-crm.app.workbuddy.host/?sharecode=WLG2YP3R6M">media-crm · sharecode=WLG2YP3R6M</a><br>
+      <span style="color:#7f95c9">打印：Ctrl/Cmd + P 可另存为 PDF（已适配打印样式）</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

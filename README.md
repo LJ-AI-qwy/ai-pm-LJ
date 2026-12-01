@@ -1,6 +1,6 @@
 # 覃伟艺 · 广告场景 × AI 应用 PM 作品集
 
-> **在线官网（简历用）**：`https://ai-pm-portfolio-qwy.app.workbuddy.host/?sharecode=JW2LV4BNDF` ｜ **GitHub 仓库**：`https://github.com/LJ-AI-qwy/ai-pm-LJ` ｜ **面试问答卡**：`面试问答卡_一页纸.md`
+> **在线官网（简历用）**：`https://ai-pm-portfolio-qwy.app.workbuddy.host/?sharecode=JW2LV4BNDF` ｜ **GitHub 仓库**：`https://github.com/LJ-AI-qwy/ai-pm-LJ` ｜ **面试问答卡**：`面试问答卡_一页纸.md` ｜ **完整问答题**：`面试问答题_AI_PM主流概念与技术栈.md`
 
 > 4 年广告传媒 / 市场业务 → AI 应用 · 大模型 PM。四个项目长在同一条广告投放链上，从「该投哪里」到「做得好不好」；**数字可复算，缺口敢标出**。
 

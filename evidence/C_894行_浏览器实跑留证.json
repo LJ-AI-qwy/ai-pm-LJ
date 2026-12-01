@@ -1,0 +1,38 @@
+{
+  "elapsed": 132652,
+  "loaded": 5820,
+  "afterFill": 8944,
+  "hitAt": null,
+  "clicked": "OK",
+  "fillReport": [
+    {
+      "ph": "anomaly_md",
+      "ok": true,
+      "expected": 268,
+      "actual": 268,
+      "ms": 54
+    },
+    {
+      "ph": "anomaly_count",
+      "ok": true,
+      "expected": 1,
+      "actual": 1,
+      "ms": 24
+    },
+    {
+      "ph": "detail_csv",
+      "ok": true,
+      "expected": 83372,
+      "actual": 83372,
+      "ms": 2990
+    }
+  ],
+  "postInfo": [
+    {
+      "url": "http://129.204.29.203/api/workflows/run",
+      "bodyBytes": 84631,
+      "hasFullDetail": true
+    }
+  ],
+  "body": "🧩\n项目C-节点6-9-编排\n运行一次\n批量运行\nanomaly_md\nanomaly_count\ndetail_csv\n清空\n运行\nPOWERED BY\n工作流\n开始\n是否有异常\n调用归因下钻\nRunning"
+}

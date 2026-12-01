@@ -1,0 +1,186 @@
+{
+  "started_at": "2026-12-01T05:00:16.758692+00:00",
+  "nodes": {
+    "1_start": {
+      "status": "ok",
+      "inputs": [
+        "delivery_detail.csv",
+        "baseline_last_week.csv",
+        "channel_budget.csv"
+      ]
+    },
+    "2_calc": {
+      "status": "ok",
+      "executed_in": "Dify「项目C-节点1-5_取数判异常」Code 节点",
+      "channels": 4,
+      "anomaly_count": 1,
+      "all_flagged": [
+        {
+          "channel": "BOARD",
+          "tags": [
+            "低置信·涨幅可能为噪声"
+          ],
+          "confidence": "low"
+        },
+        {
+          "channel": "GATE",
+          "tags": [
+            "留资率较8周基线下降",
+            "CPL较8周基线上涨"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "pacing": [
+        {
+          "channel": "电梯框架",
+          "channel_code": "ELEV",
+          "budget": 268800.0,
+          "spent": 269634.3,
+          "spend_rate": 100.31,
+          "variance_flag": "on_track"
+        },
+        {
+          "channel": "道闸",
+          "channel_code": "GATE",
+          "budget": 326400.0,
+          "spent": 331363.47,
+          "spend_rate": 101.52,
+          "variance_flag": "on_track"
+        },
+        {
+          "channel": "道闸灯箱",
+          "channel_code": "GATE_LB",
+          "budget": 192000.0,
+          "spent": 190369.01,
+          "spend_rate": 99.15,
+          "variance_flag": "on_track"
+        },
+        {
+          "channel": "宣传栏滚动灯箱",
+          "channel_code": "BOARD",
+          "budget": 172800.0,
+          "spent": 187535.55,
+          "spend_rate": 108.53,
+          "variance_flag": "overspend"
+        }
+      ],
+      "errors": [],
+      "elapsed_time_total": 20.500063,
+      "elapsed_note": "含节点5 LLM 耗时；节点2 Code 自身耗时未单独上报",
+      "workflow_run_id": "2619303f-b81d-454e-ad7b-e44d05e9d0b6"
+    },
+    "3_check_data": {
+      "status": "branch",
+      "to": "node5",
+      "decided_in": "Dify「项目C-节点1-5_取数判异常」「节点3 数据是否可用」If-Else"
+    },
+    "5_judge": {
+      "status": "ok",
+      "mode": "workflow(内嵌于前半段应用)",
+      "executed_in": "Dify「项目C-节点1-5_取数判异常」LLM 节点",
+      "anomaly_md": "| 渠道 | 指标 | 本期值 | 8周基线 | 偏离 | 置信度 | 判定 |\n| --- | --- | --- | --- | --- | --- | --- |\n| 道闸 | 留资率 | 0.250% | 0.312% | -21.11% | high | 异常·留资率下滑 |\n| 道闸 | CPL | 52.77 元/条 | 42.20 元/条 | +25.04% | high | 异常·CPL上涨 |\n| 宣传栏滚动灯箱 | 消耗率 | 108.53% | — | — | low | 超支（低置信·涨幅可能为噪声） |",
+      "workflow_run_id": "2619303f-b81d-454e-ad7b-e44d05e9d0b6",
+      "total_tokens": 6374,
+      "elapsed_time": 20.500063,
+      "channel_count": 4
+    },
+    "6_has_anomaly": {
+      "status": "branch",
+      "to": "node7",
+      "anomaly_count": 1,
+      "decided_in": "Dify「项目C-节点6-9-编排」If-Else 节点"
+    },
+    "7_agent": {
+      "status": "ok",
+      "mode": "orchestrator",
+      "reason": null,
+      "decision_channel": "GATE",
+      "decision_dimension": "advertiser",
+      "row_count": 21,
+      "data_source": "REAL_DETAIL",
+      "trajectory_status": "DONE",
+      "trajectory_source": "WORKFLOW_STRUCTURED",
+      "total_tokens": 0,
+      "elapsed_time": 152.445592,
+      "workflow_run_id": "af86df48-900f-4ed4-b2e8-37aae26fa8d2"
+    },
+    "8_build_report": {
+      "status": "ok",
+      "chars": 3414,
+      "built_in": "Dify 编排应用的模板拼装节点"
+    },
+    "9_output": {
+      "status": "ok",
+      "report_status": "OK"
+    }
+  },
+  "source": "README 线下社区媒体样例（SAMPLE，非生产投放）",
+  "pipeline_version": "2026-11-30 前半段 1-5 合并为一次 HTTP；节点2 落 Dify Code 节点",
+  "node2_mode": "dify",
+  "node7_outputs": {
+    "plan_md": "本次下钻：渠道 GATE × 维度 advertiser。理由：道闸留资率-21.11%、CPL+25.04%，均high",
+    "breakdown_md": "| advertiser | row_count | reach | leads | deals | cost | cpl | lead_rate_pct | deal_rate_pct | low_volume |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| C-11 | 1 | 2336 | 4 | 1 | 368.24 | 92.06 | 0.171 | 25 | True |\n| C-05 | 1 | 2346 | 5 | 1 | 368.24 | 73.65 | 0.213 | 20 | True |\n| C-03 | 3 | 8558 | 17 | 3 | 1104.72 | 64.98 | 0.199 | 17.65 | True |\n| C-02 | 1 | 2450 | 6 | 1 | 368.24 | 61.37 | 0.245 | 16.67 | True |\n| C-09 | 2 | 5438 | 12 | 2 | 736.48 | 61.37 | 0.221 | 16.67 | True |\n| C-13 | 1 | 2549 | 6 | 1 | 368.24 | 61.37 | 0.235 | 16.67 | True |\n| C-10 | 4 | 11358 | 25 | 4 | 1472.96 | 58.92 | 0.22 | 16 | True |\n| C-04 | 2 | 5504 | 13 | 2 | 736.48 | 56.65 | 0.236 | 15.38 | True |\n| C-14 | 5 | 13842 | 34 | 5 | 1841.2 | 54.15 | 0.246 | 14.71 | False |\n| C-06 | 2 | 5656 | 14 | 2 | 736.48 | 52.61 | 0.248 | 14.29 | True |\n| C-08 | 2 | 5302 | 14 | 3 | 736.48 | 52.61 | 0.264 | 21.43 | True |\n| C-12 | 4 | 11692 | 28 | 5 | 1472.96 | 52.61 | 0.239 | 17.86 | True |\n| C-16 | 2 | 5741 | 14 | 2 | 736.48 | 52.61 | 0.244 | 14.29 | True |\n| C-24 | 2 | 5756 | 14 | 2 | 736.48 | 52.61 | 0.243 | 14.29 | True |\n| C-17 | 2 | 5720 | 15 | 3 | 736.48 | 49.1 | 0.262 | 20 | True |\n| C-23 | 2 | 6477 | 15 | 2 | 736.48 | 49.1 | 0.232 | 13.33 | True |\n| C-21 | 2 | 5047 | 16 | 2 | 736.48 | 46.03 | 0.317 | 12.5 | True |\n| C-15 | 4 | 12097 | 33 | 5 | 1472.96 | 44.64 | 0.273 | 15.15 | False |\n| C-19 | 2 | 5983 | 17 | 3 | 736.48 | 43.32 | 0.284 | 17.65 | True |\n| C-20 | 2 | 6130 | 17 | 2 | 736.48 | 43.32 | 0.277 | 11.76 | True |\n| C-18 | 1 | 3271 | 9 | 2 | 368.24 | 40.92 | 0.275 | 22.22 | True |",
+    "data_source": "REAL_DETAIL",
+    "trajectory_md": "| 轮次 | 动作 | 入参 | observation 摘要 |\n| --- | --- | --- | --- |\n| 1 | 决策下钻点 | anomaly_md | 本次下钻：渠道 GATE × 维度 advertiser。理由：道闸留资率-21.11%、CPL+25.04%，均high |\n| 2 | get_creative_breakdown | {\"channel\":\"GATE\",\"dimension\":\"advertiser\"} | 返回 21 行；data_source=REAL_DETAIL |\n| 3 | 收敛归因 | plan + observation | 输出待验证假设 |",
+    "decision_channel": "GATE",
+    "decision_dimension": "advertiser"
+  },
+  "final": {
+    "status": "OK",
+    "report_md": "# 投放复盘报告（线下社区媒体口径）\n\n## 一、异常表\n| 渠道 | 指标 | 本期值 | 8周基线 | 偏离 | 置信度 | 判定 |\n| --- | --- | --- | --- | --- | --- | --- |\n| 道闸 | 留资率 | 0.250% | 0.312% | -21.11% | high | 异常·留资率下滑 |\n| 道闸 | CPL | 52.77 元/条 | 42.20 元/条 | +25.04% | high | 异常·CPL上涨 |\n| 宣传栏滚动灯箱 | 消耗率 | 108.53% | — | — | low | 超支（低置信·涨幅可能为噪声） |\n\n## 二、结论\n（结论位留给人工：本管道不代替人下结论）\n\n## 三、归因假设\n本次下钻：渠道 GATE × 维度 advertiser。理由：道闸留资率-21.11%、CPL+25.04%，均high\n\n假设：高CPL广告主（C-11、C-05、C-03）在道闸渠道的曝光/成本占比抬升，可能拉高整体CPL并拉低整体留资率。依据：C-11 cpl 92.06、lead_rate 0.171、reach 2336、leads 4；C-05 cpl 73.65、lead_rate 0.213、reach 2346、leads 5；C-03 cpl 64.98、lead_rate 0.199、reach 8558、leads 17；三者CPL均高于异常表整体CPL 52.77元/条，留资率均低于异常表整体留资率0.250%。验证动作：拉取8周基线同advertiser的reach、leads、cost拆分，对比上述广告主本期与基线的占比及CPL/留资率变化。——假设，待确认\n\n假设：表中仅C-14、C-15的low_volume为False，整体下滑可能更多来自这两个非低量广告主的投放结构变化，而非单条低量广告主波动。依据：C-14 reach 13842、leads 34、cost 1841.2、cpl 54.15、lead_rate 0.246；C-15 reach 12097、leads 33、cost 1472.96、cpl 44.64、lead_rate 0.273；异常表整体CPL 52.77元/条、留资率0.250%。验证动作：拉取C-14、C-15近8周按周reach/leads/cost占比；若基线期同advertiser拆分缺失，则当前 observation 不足以定位原因，需补8周基线同advertiser的reach、leads、cost、lead_rate数据。——假设，待确认\n\n下一步验证清单：\n1. 拉取道闸渠道近8周按advertiser的reach、leads、cost、CPL、lead_rate明细，与本 breakdown 同表对照，重点看C-11、C-05、C-03、C-14、C-15占比变化。\n2. 对C-14、C-15及高CPL广告主拉取广告位/素材/时段/定向包维度拆分，核对曝光与线索回传口径是否变化。\n3. 复核low_volume=True广告主的线索回传完整性和样本量，按周合并后重算留资率与CPL，排除小样本噪声。\n\n## 四、下钻轨迹\n| 轮次 | 动作 | 入参 | observation 摘要 |\n| --- | --- | --- | --- |\n| 1 | 决策下钻点 | anomaly_md | 本次下钻：渠道 GATE × 维度 advertiser。理由：道闸留资率-21.11%、CPL+25.04%，均high |\n| 2 | get_creative_breakdown | {\"channel\":\"GATE\",\"dimension\":\"advertiser\"} | 返回 21 行；data_source=REAL_DETAIL |\n| 3 | 收敛归因 | plan + observation | 输出待验证假设 |\n\n## 五、observation（工具返回的拆分明细）\n本次下钻：渠道 GATE × 维度 advertiser。理由：道闸留资率-21.11%、CPL+25.04%，均high\n\n| advertiser | row_count | reach | leads | deals | cost | cpl | lead_rate_pct | deal_rate_pct | low_volume |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| C-11 | 1 | 2336 | 4 | 1 | 368.24 | 92.06 | 0.171 | 25 | True |\n| C-05 | 1 | 2346 | 5 | 1 | 368.24 | 73.65 | 0.213 | 20 | True |\n| C-03 | 3 | 8558 | 17 | 3 | 1104.72 | 64.98 | 0.199 | 17.65 | True |\n| C-02 | 1 | 2450 | 6 | 1 | 368.24 | 61.37 | 0.245 | 16.67 | True |\n| C-09 | 2 | 5438 | 12 | 2 | 736.48 | 61.37 | 0.221 | 16.67 | True |\n| C-13 | 1 | 2549 | 6 | 1 | 368.24 | 61.37 | 0.235 | 16.67 | True |\n| C-10 | 4 | 11358 | 25 | 4 | 1472.96 | 58.92 | 0.22 | 16 | True |\n| C-04 | 2 | 5504 | 13 | 2 | 736.48 | 56.65 | 0.236 | 15.38 | True |\n| C-14 | 5 | 13842 | 34 | 5 | 1841.2 | 54.15 | 0.246 | 14.71 | False |\n| C-06 | 2 | 5656 | 14 | 2 | 736.48 | 52.61 | 0.248 | 14.29 | True |\n| C-08 | 2 | 5302 | 14 | 3 | 736.48 | 52.61 | 0.264 | 21.43 | True |\n| C-12 | 4 | 11692 | 28 | 5 | 1472.96 | 52.61 | 0.239 | 17.86 | True |\n| C-16 | 2 | 5741 | 14 | 2 | 736.48 | 52.61 | 0.244 | 14.29 | True |\n| C-24 | 2 | 5756 | 14 | 2 | 736.48 | 52.61 | 0.243 | 14.29 | True |\n| C-17 | 2 | 5720 | 15 | 3 | 736.48 | 49.1 | 0.262 | 20 | True |\n| C-23 | 2 | 6477 | 15 | 2 | 736.48 | 49.1 | 0.232 | 13.33 | True |\n| C-21 | 2 | 5047 | 16 | 2 | 736.48 | 46.03 | 0.317 | 12.5 | True |\n| C-15 | 4 | 12097 | 33 | 5 | 1472.96 | 44.64 | 0.273 | 15.15 | False |\n| C-19 | 2 | 5983 | 17 | 3 | 736.48 | 43.32 | 0.284 | 17.65 | True |\n| C-20 | 2 | 6130 | 17 | 2 | 736.48 | 43.32 | 0.277 | 11.76 | True |\n| C-18 | 1 | 3271 | 9 | 2 | 368.24 | 40.92 | 0.275 | 22.22 | True |\n\n---\n数据来源：REAL_DETAIL\n可执行异常数：1\n归因应用状态：succeeded",
+    "anomaly_count": 1,
+    "pipeline_status": "OK",
+    "intervention_rate": null,
+    "intervention_note": "需人工逐条判定每步是否需要纠正，再调用 intervention_rate()"
+  },
+  "trajectory": {
+    "channel": "GATE",
+    "status": "DONE",
+    "source": "WORKFLOW_STRUCTURED",
+    "model": "Dify/orchestrator",
+    "max_iterations": 4,
+    "tool_allowlist": [
+      "get_creative_breakdown"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "thought": "本次下钻：渠道 GATE × 维度 advertiser。理由：道闸留资率-21.11%、CPL+25.04%，均high",
+        "action": null,
+        "args": {},
+        "observation": "决策完成：GATE × advertiser",
+        "tool_ok": true
+      },
+      {
+        "step": 2,
+        "thought": "按决策下钻一层",
+        "action": "get_creative_breakdown",
+        "args": {
+          "channel": "GATE",
+          "dimension": "advertiser"
+        },
+        "observation": "| advertiser | row_count | reach | leads | deals | cost | cpl | lead_rate_pct | deal_rate_pct | low_volume |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| C-11 | 1 | 2336 | 4 | 1 | 368.24 | 92.06 | 0.171 | 25 | True |\n| C-05 | 1 | 2346 | 5 | 1 | 368.24 | 73.65 | 0.213 | 20 | True |\n| C-03 | 3 | 8558 | 17 | 3 | 1104.72 | 64.98 | 0.199 | 17.65 | True |\n| C-02 | 1 | 2450 | 6 | 1 | 3…",
+        "tool_ok": true
+      },
+      {
+        "step": 3,
+        "thought": "收敛 observation 为待验证假设",
+        "action": null,
+        "args": {},
+        "observation": "本次下钻：渠道 GATE × 维度 advertiser。理由：道闸留资率-21.11%、CPL+25.04%，均high\n\n假设：高CPL广告主（C-11、C-05、C-03）在道闸渠道的曝光/成本占比抬升，可能拉高整体CPL并拉低整体留资率。依据：C-11 cpl 92.06、lead_rate 0.171、reach 2336、leads 4；C-05 cpl 73.65、lead_rate 0.213、reach 2346、leads 5；C-03 cpl 64.98、lead_rate 0.199、reach 8558、leads 17；三者CPL均高于异常表整体CPL 52.77元/条，留资率均低于异常表整体留资率0.250%。验证动作：拉取8周基线同advertiser的reach、leads、cost拆分，对比上述广告主本期与基线的占比及CPL/留资率变化。——假设，待确认…",
+        "tool_ok": true
+      }
+    ],
+    "human_review": [],
+    "intervention_rate": null,
+    "meta": {
+      "data_source": "REAL_DETAIL",
+      "row_count": 21,
+      "decision_channel": "GATE",
+      "decision_dimension": "advertiser",
+      "trajectory_md_present": true
+    },
+    "notes": "轨迹由节点7 显式编排产出（决策→取数→归纳），不是模型自主决策的 agent_thought；每步是否需人工纠正需本人逐条判定"
+  }
+}

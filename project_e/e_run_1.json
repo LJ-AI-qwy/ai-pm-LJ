@@ -1,0 +1,98 @@
+{
+  "week": "2026-11-16",
+  "metrics": {
+    "宣传栏滚动灯箱": {
+      "reach": 1490,
+      "leads": 8,
+      "deals": 0,
+      "cost": 552.36,
+      "rows": 3,
+      "cpl": 69.05
+    },
+    "电梯框架": {
+      "reach": 28604,
+      "leads": 180,
+      "deals": 19,
+      "cost": 1399.23,
+      "rows": 31,
+      "cpl": 7.77
+    },
+    "道闸": {
+      "reach": 133253,
+      "leads": 328,
+      "deals": 53,
+      "cost": 17307.279999999995,
+      "rows": 47,
+      "cpl": 52.77
+    },
+    "道闸灯箱": {
+      "reach": 53257,
+      "leads": 173,
+      "deals": 11,
+      "cost": 7249.550000000003,
+      "rows": 35,
+      "cpl": 41.9
+    }
+  },
+  "anomaly": "宣传栏滚动灯箱最需关注：仅8条线索、CPL 69.05，为四者最高且量最低；道闸CPL 52.77也偏高。",
+  "diagnosis": "建议先暂停宣传栏滚动灯箱新增投放，核查8条线索质量与CPL归因；道闸维持小预算优化定向素材，数据稳定后再评估是否恢复。",
+  "final": "【待人工确认】建议先暂停宣传栏滚动灯箱新增投放，核查8条线索质量与CPL归因；道闸维持小预算优化定向素材，数据稳定后再评估是否恢复。",
+  "trace": [
+    {
+      "node": "ingest",
+      "week": "2026-11-16",
+      "groups": 4
+    },
+    {
+      "node": "detect",
+      "usage": {
+        "band": "peak",
+        "prompt_tokens": 122,
+        "completion_tokens": 251,
+        "total_tokens": 373,
+        "cost_cny": 0.002252
+      },
+      "anomaly_head": "宣传栏滚动灯箱最需关注：仅8条线索、CPL 69.05，为四者最高且量最低；道闸CPL 52.77也偏高。"
+    },
+    {
+      "node": "route",
+      "need_confirm": true
+    },
+    {
+      "node": "diagnose",
+      "usage": {
+        "band": "peak",
+        "prompt_tokens": 93,
+        "completion_tokens": 322,
+        "total_tokens": 415,
+        "cost_cny": 0.002762
+      }
+    },
+    {
+      "node": "confirm",
+      "approved": false,
+      "mode": "env-gate"
+    },
+    {
+      "node": "final",
+      "len": 66
+    }
+  ],
+  "usage": [
+    {
+      "band": "peak",
+      "prompt_tokens": 122,
+      "completion_tokens": 251,
+      "total_tokens": 373,
+      "cost_cny": 0.002252
+    },
+    {
+      "band": "peak",
+      "prompt_tokens": 93,
+      "completion_tokens": 322,
+      "total_tokens": 415,
+      "cost_cny": 0.002762
+    }
+  ],
+  "cost_total": 0.005014
+}

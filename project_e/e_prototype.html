@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>项目E · AdOps Copilot 探索原型</title>
+<style>
+*{box-sizing:border-box}body{font-family:"Microsoft YaHei",sans-serif;background:#f4f6f9;margin:0;padding:24px;color:#1a1f2b}
+.box{max-width:760px;margin:auto;background:#fff;border-radius:12px;padding:24px;box-shadow:0 4px 20px rgba(20,40,80,.08)}
+h1{font-size:20px;margin:0 0 4px} .sub{color:#7d8593;font-size:12px;margin-bottom:18px}
+.q{background:#E6F1FB;border-radius:8px;padding:12px 14px;font-size:13px;margin-bottom:12px}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.n{background:#E1F5EE;color:#085041;border-radius:16px;padding:5px 12px;font-size:12px}
+.n.g{background:#F1EFE8;color:#444}
+.msg{margin:10px 0;font-size:13px;line-height:1.6}
+.msg b{color:#185FA5}
+.note{background:#FAEEDA;border-left:3px solid #BA7517;padding:10px 12px;font-size:11.5px;margin-top:16px}
+</style></head><body><div class="box">
+<h1>AdOps Copilot · 投中诊断助手（探索原型）</h1>
+<div class="sub">阶段 0 · Vibe Coding 快速原型 · 仅验证交互，非交付版本</div>
+<div class="q">你：「上周哪个渠道最该关注？」</div>
+<div class="flow">
+<span class="n">1 取数</span><span class="n">2 判异常</span><span class="n g">3 路由</span>
+<span class="n">4 归因建议</span><span class="n">5 人工确认</span><span class="n g">6 收口</span></div>
+<div class="msg"><b>助手：</b>宣传栏滚动灯箱最需关注——仅 8 条线索、CPL 69.05，为四渠道最高且量最低；道闸 CPL 52.77 也偏高。</div>
+<div class="msg"><b>助手：</b>建议先暂停宣传栏新增投放，核查 8 条线索质量与 CPL 归因；道闸维持小预算优化定向素材，数据稳定后再评估恢复。</div>
+<div class="msg"><b>系统：</b>⚠ 对外发送报告需人工确认（不可撤销动作不自动执行）</div>
+<div class="note">交互验证结论：这条流程有状态、有条件分支、有不可撤销动作 → 固定编排不够，需要 LangGraph 状态图 + 人工确认节点。此判断构成阶段 1 的立项依据。</div>
+</div></body></html>

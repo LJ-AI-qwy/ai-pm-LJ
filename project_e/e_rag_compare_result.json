@@ -1,0 +1,74 @@
+{
+  "chunks": 55,
+  "eval_n": 50,
+  "honest_note": "轻量TF-IDF向量在policy高频词上塌缩（所有题召回同一policy块），真实表现远低于B冻结口径Recall@3=1.00；这是框架≠效果的实证，不是B口径的替代或升级。BGE神经向量/cross-encoder未装（需torch大模型），当年B已做过BGE+cross实验，本脚本只验证LlamaIndex+Chroma架构链路。",
+  "embedding": "numpy TF-IDF (非BGE神经向量)",
+  "rerank": "lexical overlap+coverage (非cross-encoder)",
+  "vector_db": "Chroma PersistentClient",
+  "layers": {
+    "正常层30": {
+      "n": 30,
+      "plain": 5,
+      "rerank": 5,
+      "plain_rec": 0,
+      "rerank_rec": 0,
+      "samples": [
+        {
+          "q": "锦泰公馆的电梯框架点位是多少面？",
+          "plain": false,
+          "rerank": false
+        },
+        {
+          "q": "世纪经典共有多少栋楼、楼层多少层？",
+          "plain": false,
+          "rerank": false
+        },
+        {
+          "q": "财富中心的业态类别是什么？",
+          "plain": false,
+          "rerank": false
+        }
+      ]
+    },
+    "边界层10": {
+      "n": 10,
+      "plain": 2,
+      "rerank": 2,
+      "plain_rec": 0,
+      "rerank_rec": 0,
+      "samples": [
+        {
+          "q": "万港城和万港大厦是两个不同项目吗？各自业态与点位总计是多少？",
+          "plain": false,
+          "rerank": false
+        },
+        {
+          "q": "天悦华庭和天悦豪庭分别在哪个文档，点位总计各多少？",
+          "plain": true,
+          "rerank": true
+        },
+        {
+          "q": "文档里「小区住宅均价 7500 元/㎡」是广告位价格吗？广告",
+          "plain": false,
+          "rerank": false
+        }
+      ]
+    },
+    "对抗层5": {
+      "n": 5,
+      "plain": 0,
+      "rerank": 0,
+      "plain_rec": 0,
+      "rerank_rec": 0,
+      "samples": []
+    },
+    "应拒答层5": {
+      "n": 5,
+      "plain": 0,
+      "rerank": 0,
+      "plain_rec": 0,
+      "rerank_rec": 0,
+      "samples": []
+    }
+  }
+}

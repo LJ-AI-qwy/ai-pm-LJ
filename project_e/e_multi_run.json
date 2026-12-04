@@ -1,0 +1,119 @@
+{
+  "week": "2026-11-16",
+  "mcp_tools": [
+    "get_channel_metrics",
+    "get_budget_status",
+    "flag_low_volume"
+  ],
+  "roles": {
+    "budget": "道闸灯箱110.46%、宣传栏107.09%已超支，建议暂停追加并压减；道闸104.32%临近上限需控速，整体回归预算内。",
+    "creative": "宣传栏滚动灯箱改投高意向社区家庭定向，素材突出“限时到店礼+实景对比”，先测3版首图，满30线索再判。",
+    "data": "最需关注“宣传栏滚动灯箱”：仅8条线索、0成交，CPL 69.05最高，被低量标记（leads<30），且预算超支107.09%。"
+  },
+  "arbitration": "最终建议：暂停宣传栏滚动灯箱追加并压减预算，道闸灯箱同步压减，道闸控速回归预算。理由：低量零成交、最高CPL叠加超支，优先止损；创意改投测试暂缓，待预算回正后再小流量验证。",
+  "final": "【待人工确认·多Agent裁决】最终建议：暂停宣传栏滚动灯箱追加并压减预算，道闸灯箱同步压减，道闸控速回归预算。理由：低量零成交、最高CPL叠加超支，优先止损；创意改投测试暂缓，待预算回正后再小流量验证。",
+  "trace": [
+    {
+      "node": "mcp",
+      "tools": [
+        "get_channel_metrics",
+        "get_budget_status",
+        "flag_low_volume"
+      ],
+      "channels": 4
+    },
+    {
+      "node": "agent_budget",
+      "out": "道闸灯箱110.46%、宣传栏107.09%已超支，建议暂停追加并压减；道闸104.32%临近上限需控速，整体回归预算内。",
+      "usage": {
+        "band": "offpeak",
+        "pt": 558,
+        "ct": 236,
+        "tt": 794,
+        "cost": 0.001502
+      }
+    },
+    {
+      "node": "agent_creative",
+      "out": "宣传栏滚动灯箱改投高意向社区家庭定向，素材突出“限时到店礼+实景对比”，先测3版首图，满30线索再判。",
+      "usage": {
+        "band": "offpeak",
+        "pt": 559,
+        "ct": 384,
+        "tt": 943,
+        "cost": 0.002095
+      }
+    },
+    {
+      "node": "agent_data",
+      "out": "最需关注“宣传栏滚动灯箱”：仅8条线索、0成交，CPL 69.05最高，被低量标记（leads<30），且预算超支107.09%。",
+      "usage": {
+        "band": "offpeak",
+        "pt": 561,
+        "ct": 274,
+        "tt": 835,
+        "cost": 0.001657
+      }
+    },
+    {
+      "node": "arbitrate",
+      "out": "最终建议：暂停宣传栏滚动灯箱追加并压减预算，道闸灯箱同步压减，道闸控速回归预算。理由：低量零成交、最高CPL叠加超支，优先止损；创意改投测试暂缓，待预算回正后再小流量验证。",
+      "usage": {
+        "band": "offpeak",
+        "pt": 196,
+        "ct": 211,
+        "tt": 407,
+        "cost": 0.00104
+      },
+      "inputs": [
+        "budget",
+        "creative",
+        "data"
+      ]
+    },
+    {
+      "node": "confirm",
+      "approved": false,
+      "mode": "env-gate"
+    },
+    {
+      "node": "final",
+      "len": 102
+    }
+  ],
+  "usage": [
+    {
+      "role": "budget",
+      "band": "offpeak",
+      "pt": 558,
+      "ct": 236,
+      "tt": 794,
+      "cost": 0.001502
+    },
+    {
+      "role": "creative",
+      "band": "offpeak",
+      "pt": 559,
+      "ct": 384,
+      "tt": 943,
+      "cost": 0.002095
+    },
+    {
+      "role": "data",
+      "band": "offpeak",
+      "pt": 561,
+      "ct": 274,
+      "tt": 835,
+      "cost": 0.001657
+    },
+    {
+      "role": "arbiter",
+      "band": "offpeak",
+      "pt": 196,
+      "ct": 211,
+      "tt": 407,
+      "cost": 0.00104
+    }
+  ],
+  "cost_total": 0.006294
+}

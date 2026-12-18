@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-sp-mode="scroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A→E 全链路作品集（浅色版）｜覃伟艺 · AI 产品经理</title>
+<meta name="description" content="从媒体选位、知识增强、投放复盘、评测中台到投放服务 Agent：一条从广告位长出来的 AI 产品能力链。">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-black@5.2.8/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.2.8/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.2.8/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.2.7/400.css">
+<style>
+:root {
+  --bg: #f4f1e8;
+  --bg-elev: #faf7ef;
+  --panel: #fffdf8;
+  --panel-2: #ffffff;
+  --ink: #12130f;
+  --text: rgba(18,19,15,.84);
+  --muted: rgba(18,19,15,.56);
+  --faint: rgba(18,19,15,.36);
+  --line: rgba(18,19,15,.12);
+  --line-strong: rgba(18,19,15,.24);
+  --accent: #3f7308;
+  --accent-2: #0b8a70;
+  --display: "Archivo Black", "Noto Serif SC", sans-serif;
+  --serif: "Noto Serif SC", "Songti SC", serif;
+  --sans: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --shadow: 0 24px 60px rgba(60,48,20,.13);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--text);
+  background:/n    radial-gradient(1100px 520px at 88% -10%, rgba(63,115,8,.10), transparent 62%),
+    radial-gradient(900px 480px at -12% 28%, rgba(11,138,112,.06), transparent 60%),
+    var(--bg);
+  font-family: var(--sans); font-size: 15px; line-height: 1.75;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+button { font: inherit; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; }
+
+.guides {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  width: min(100% - 48px, 1440px); margin: 0 auto; padding: 0;
+}
+.guides span { border-left: 1px solid rgba(18,19,15,.05); }
+.guides span:last-child { border-right: 1px solid rgba(18,19,15,.05); }
+
+.ticker {
+  position: relative; z-index: 60; height: 36px; overflow: hidden;
+  display: flex; align-items: center; background: #ebe6d8;
+  border-bottom: 1px solid var(--line);
+}
+.ticker-track { display: flex; width: max-content; animation: ticker 34s linear infinite; }
+.ticker-group {
+  display: flex; align-items: center; white-space: nowrap;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .14em;
+  color: var(--muted); text-transform: uppercase;
+}
+.ticker-group span { display: inline-flex; align-items: center; padding: 0 22px; }
+.ticker-group span::after {
+  content: ""; width: 5px; height: 5px; margin-left: 22px;
+  border-radius: 50%; background: var(--accent);
+}
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.site-head {
+  position: sticky; top: 0; z-index: 70;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 24px; border-bottom: 1px solid var(--line);
+  background: rgba(245,242,234,.9);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+}
+.brand {
+  display: flex; flex-direction: column; gap: 2px; flex: 0 0 auto;
+  text-decoration: none; line-height: 1.35;
+}
+.brand strong { color: var(--ink); font-size: 15px; font-weight: 700; letter-spacing: .02em; }
+.brand span { color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .1em; }
+.cat-nav {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+  overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+}
+.cat-nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex: 0 0 auto; min-height: 40px; padding: 8px 12px;
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid transparent; border-radius: 999px;
+  background: transparent; color: var(--muted); font-size: 13px;
+  cursor: pointer; transition: color .25s ease, border-color .25s ease, background .25s ease;
+  white-space: nowrap;
+}
+.nav-btn b { font-family: var(--mono); font-size: 10px; font-weight: 400; color: var(--accent); }
+.nav-btn:hover { color: var(--ink); border-color: var(--line); }
+.nav-btn[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.nav-btn[aria-pressed="true"] b { color: rgba(255,255,255,.8); }
+.head-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.util-btn {
+  min-height: 40px; padding: 8px 12px; border: 1px solid var(--line);
+  border-radius: 999px; background: transparent; color: var(--text);
+  font-family: var(--mono); font-size: 10px; letter-spacing: .04em;
+  cursor: pointer; white-space: nowrap; transition: border-color .25s ease, color .25s ease;
+}
+.util-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tour-bar {
+  position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 100;
+  display: none; pointer-events: none; background: rgba(18,19,15,.08);
+}
+.tour-bar span { display: block; height: 100%; width: 0; background: var(--accent); }
+.tour-bar span.run { animation: tourFill 9s linear forwards; }
+.tour-on .tour-bar { display: block; }
+@keyframes tourFill { from { width: 0; } to { width: 100%; } }
+
+main { position: relative; z-index: 1; }
+.hero {
+  width: min(100% - 48px, 1360px); margin: 0 auto;
+  padding: clamp(56px, 8vw, 96px) 0 clamp(48px, 6vw, 80px);
+  display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(300px, .58fr);
+  gap: clamp(32px, 5vw, 64px); align-items: end;
+}
+.kicker {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 24px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+  color: var(--accent); text-transform: uppercase;
+}
+.kicker::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+.hero h1 {
+  margin: 0; color: var(--ink); font-family: var(--serif); font-weight: 700;
+  font-size: clamp(40px, 6.4vw, 82px); line-height: 1.08; letter-spacing: -.035em;
+}
+.hero h1 .grad {
+  background: linear-gradient(100deg, #2f5806 0%, #0b8a70 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-lead {
+  max-width: 600px; margin: 24px 0 32px; color: var(--text);
+  font-size: clamp(15px, 1.6vw, 18px); line-height: 1.85;
+}
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.btn-primary, .btn-ghost {
+  min-height: 48px; padding: 12px 22px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+.btn-primary { border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { border: 1px solid var(--line-strong); background: transparent; color: var(--ink); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.hero-facts {
+  display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 28px 0 0;
+  list-style: none; padding: 0; color: var(--muted); font-family: var(--mono);
+  font-size: 11px; letter-spacing: .04em;
+}
+.hero-facts li { display: inline-flex; align-items: center; gap: 8px; }
+.hero-facts li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+.recruit-brief {
+  margin: 0 0 26px; padding: clamp(18px, 2.4vw, 26px);
+  border: 1px solid var(--accent); border-radius: 18px;
+  background: linear-gradient(135deg, rgba(63,115,8,.07), rgba(11,138,112,.04) 60%, transparent);
+}
+.recruit-brief .rb-top {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: 0 0 12px; font-family: var(--mono); font-size: 10px;
+  letter-spacing: .14em; color: var(--accent);
+}
+.recruit-brief .rb-top::before { content: ""; width: 22px; height: 1px; background: var(--accent); }
+.recruit-brief .rb-pitch {
+  margin: 0 0 18px; font-family: var(--serif); font-size: clamp(17px, 2vw, 23px);
+  line-height: 1.6; color: var(--ink); font-weight: 700; letter-spacing: -.01em;
+}
+.recruit-brief .rb-pitch em { font-style: normal; color: var(--accent); }
+.recruit-brief .rb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.recruit-brief .rb-cell {
+  padding: 14px 14px 13px; border: 1px solid var(--line); border-radius: 13px;
+  background: var(--bg-elev);
+}
+.recruit-brief .rb-cell b {
+  display: block; font-family: var(--display); font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.05; color: var(--accent); letter-spacing: -.02em; font-weight: 400;
+}
+.recruit-brief .rb-cell span { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.recruit-brief .rb-foot {
+  margin: 14px 0 0; color: var(--faint); font-family: var(--mono); font-size: 10px; line-height: 1.6;
+}
+
+.flight {
+  position: relative; overflow: hidden; border: 1px solid var(--line);
+  border-radius: 24px; background: var(--panel); box-shadow: var(--shadow);
+}
+.flight::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 2px;
+  background: var(--accent);
+}
+.flight-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 20px; border-bottom: 1px solid var(--line);
+}
+.flight-head strong { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--accent); font-weight: 400; }
+.flight-head span { font-family: var(--mono); font-size: 9px; letter-spacing: .08em; color: var(--muted); }
+.flight-row {
+  width: 100%; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px;
+  align-items: center; padding: 13px 20px; text-align: left;
+  border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer;
+  transition: background .25s ease;
+}
+.flight-row:last-child { border-bottom: 0; }
+.flight-row:hover { background: rgba(18,19,15,.04); }
+.flight-letter { font-family: var(--display); font-size: 20px; color: var(--accent); line-height: 1; }
+.flight-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.flight-name strong { color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flight-name span { color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .08em; }
+.flight-metric { text-align: right; display: flex; flex-direction: column; gap: 3px; }
+.flight-metric b { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--ink); white-space: nowrap; }
+.flight-metric i { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; font-style: normal; font-family: var(--mono); font-size: 9px; color: var(--muted); white-space: nowrap; }
+.flight-metric i::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+section { width: min(100% - 48px, 1360px); margin: 0 auto; }
+#stage { scroll-margin-top: 96px; }
+.sec-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 32px;
+  border-top: 1px solid var(--line-strong); padding-top: 24px; margin-bottom: 32px;
+}
+.sec-label { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--accent); }
+.sec-head h2 {
+  margin: 10px 0 0; font-family: var(--serif); color: var(--ink);
+  font-size: clamp(28px, 4vw, 48px); line-height: 1.2; letter-spacing: -.03em; font-weight: 700;
+}
+.sec-note { max-width: 360px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+.chain-row {
+  display: grid; grid-template-columns: 1.12fr .92fr .96fr .92fr 1.18fr;
+  gap: 14px; align-items: stretch;
+}
+.chain-card {
+  position: relative; display: flex; flex-direction: column; gap: 14px;
+  min-height: 232px; padding: 20px; text-align: left; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 20px; background: var(--panel);
+  color: var(--text); box-shadow: 0 18px 44px rgba(60,48,20,.09);
+  transition: transform .3s ease, border-color .3s ease, background .3s ease;
+}
+.chain-card:hover { transform: translateY(-4px); border-color: var(--line-strong); background: var(--panel-2); }
+.chain-card[aria-pressed="true"] { border-color: var(--accent); background: rgba(63,115,8,.07); }
+.chain-card:not(:last-child)::after {
+  content: "→"; position: absolute; right: -14px; top: 50%; width: 14px;
+  transform: translateY(-50%); text-align: center; color: var(--faint);
+  font-family: var(--mono); font-size: 12px; z-index: 2;
+}
+.cc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.cc-letter { font-family: var(--display); font-size: clamp(42px, 4vw, 56px); line-height: .8; color: var(--accent); letter-spacing: -.04em; }
+.cc-index { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: .08em; }
+.cc-cat { margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+.cc-title { margin: 0; color: var(--ink); font-size: 17px; font-weight: 600; line-height: 1.4; }
+.cc-metric { margin-top: auto; display: flex; flex-direction: column; gap: 3px; }
+.cc-metric strong { font-family: var(--mono); font-size: 17px; font-weight: 400; color: var(--ink); line-height: 1.3; }
+.cc-metric span { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.cc-go { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--accent); opacity: .78; }
+
+.solo-band {
+  margin-top: 16px; padding: 18px 20px;
+  border: 1px dashed var(--line-strong); border-radius: 20px;
+  background: rgba(11,138,112,.03);
+}
+.solo-band-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.solo-label { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--accent-2); }
+.solo-note { font-family: var(--mono); font-size: 9px; letter-spacing: .08em; color: var(--muted); }
+.solo-card {
+  width: 100%; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; gap: 16px;
+  align-items: center; padding: 16px 18px; text-align: left; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--panel);
+  color: var(--text); transition: border-color .25s ease, background .25s ease;
+}
+.solo-card:hover { border-color: var(--accent-2); background: var(--panel-2); }
+.solo-card[aria-pressed="true"] { border-color: var(--accent-2); background: rgba(11,138,112,.05); }
+.solo-letter { font-family: var(--display); font-size: 26px; color: var(--accent-2); line-height: 1; }
+.solo-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.solo-body .cc-title { font-size: 16px; }
+.solo-desc { color: var(--muted); font-size: 12px; line-height: 1.55; }
+.solo-metric { display: flex; flex-direction: column; gap: 3px; text-align: right; }
+.solo-metric b { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--ink); white-space: nowrap; }
+.solo-metric i { font-style: normal; font-family: var(--mono); font-size: 9px; color: var(--muted); white-space: nowrap; }
+
+.overview-panels { display: grid; grid-template-columns: 1.06fr .94fr; gap: 16px; margin-top: 16px; }
+.panel {
+  border: 1px solid var(--line); border-radius: 20px; background: var(--bg-elev);
+  padding: clamp(24px, 3vw, 36px); box-shadow: 0 16px 40px rgba(60,48,20,.08);
+}
+.panel-kicker { margin: 0 0 12px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--accent); }
+.panel-quote {
+  margin: 0 0 16px; font-family: var(--serif); font-size: clamp(21px, 2.4vw, 30px);
+  line-height: 1.45; letter-spacing: -.02em; color: var(--ink); font-weight: 700;
+}
+.panel p { margin: 0; color: var(--text); font-size: 14px; line-height: 1.85; }
+.relay-list { list-style: none; margin: 16px 0 0; padding: 0; }
+.relay-list li {
+  display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px;
+  padding: 11px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.65;
+}
+.relay-list b { font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--accent); padding-top: 3px; }
+.relay-list span { color: var(--text); }
+
+.view[hidden] { display: none; }
+.detail { position: relative; }
+.detail.swap { animation: swapIn .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes swapIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.detail-top {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;
+  border-top: 1px solid var(--line-strong); padding-top: 24px;
+}
+.detail-id { display: flex; align-items: flex-start; gap: 24px; min-width: 0; }
+.detail-letter {
+  flex: 0 0 auto; font-family: var(--display); font-size: clamp(84px, 12vw, 152px);
+  line-height: .82; color: var(--accent); letter-spacing: -.06em;
+}
+.detail-head { min-width: 0; padding-top: 4px; }
+.detail-meta { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--accent); }
+.detail-title {
+  margin: 10px 0 12px; font-family: var(--serif); color: var(--ink); font-weight: 700;
+  font-size: clamp(28px, 4vw, 48px); line-height: 1.16; letter-spacing: -.03em;
+}
+.detail-line { margin: 0; color: var(--text); font-size: clamp(15px, 1.7vw, 18px); line-height: 1.75; max-width: 700px; }
+.detail-count { flex: 0 0 auto; text-align: right; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.detail-count strong { display: block; font-family: var(--display); font-size: clamp(28px, 3vw, 40px); line-height: 1; color: var(--ink); font-weight: 400; margin-bottom: 4px; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, .36fr) minmax(0, .64fr); gap: 24px; margin-top: 32px; align-items: start; }
+.detail-side {
+  position: sticky; top: 96px; border: 1px solid var(--line); border-radius: 20px;
+  background: var(--panel); padding: 24px; box-shadow: var(--shadow);
+}
+.side-kicker { margin: 0 0 12px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--accent); }
+.detail-intro { margin: 0; color: var(--text); font-size: 14px; line-height: 1.85; }
+.detail-quote {
+  margin: 24px 0; padding: 0 0 0 16px; border-left: 2px solid var(--accent);
+  font-family: var(--serif); font-size: 19px; line-height: 1.55; color: var(--ink); font-weight: 700;
+}
+.evidence {
+  margin: 0 0 20px; padding-top: 16px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 11px; line-height: 1.8; font-family: var(--mono); letter-spacing: .01em;
+}
+.back-btn {
+  width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line);
+  border-radius: 999px; background: transparent; color: var(--ink); font-size: 13px;
+  cursor: pointer; transition: border-color .25s ease, color .25s ease;
+}
+.back-btn:hover { border-color: var(--accent); color: var(--accent); }
+.t-block { padding: 0 0 24px; margin: 0 0 24px; border-bottom: 1px solid var(--line); }
+.t-kicker { margin: 0 0 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
+.t-block p { margin: 0; color: var(--text); font-size: 15px; line-height: 1.88; }
+.action-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.action-list li { position: relative; padding-left: 22px; color: var(--text); font-size: 15px; line-height: 1.8; }
+.action-list li::before {
+  content: ""; position: absolute; left: 0; top: .72em; width: 7px; height: 7px;
+  border: 1px solid var(--accent); border-radius: 50%;
+}
+.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 24px; }
+.metric {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  min-height: 102px; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 16px; background: var(--panel);
+}
+.metric-v {
+  font-family: var(--display); font-size: clamp(20px, 2.2vw, 30px); font-weight: 400;
+  line-height: 1.1; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.metric-l { color: var(--muted); font-size: 12px; line-height: 1.55; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.duo .t-block { margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.duo .t-block p { font-size: 14px; }
+.duo .t-boundary { background: rgba(63,115,8,.05); border-color: rgba(63,115,8,.28); }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.pager button {
+  min-height: 44px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--ink); font-family: var(--mono); font-size: 11px; cursor: pointer;
+  transition: border-color .25s ease, color .25s ease;
+}
+.pager button:hover { border-color: var(--accent); color: var(--accent); }
+
+.closing { padding-top: 96px; scroll-margin-top: 96px; }
+.methods { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.method {
+  position: relative; overflow: hidden; min-height: 208px;
+  border: 1px solid var(--line); border-radius: 20px; background: var(--panel); padding: 28px;
+  box-shadow: 0 16px 40px rgba(60,48,20,.08);
+}
+.method-num {
+  margin-bottom: 24px; font-family: var(--display); font-size: clamp(32px, 4vw, 44px); line-height: 1;
+  color: rgba(18,19,15,.07); -webkit-text-stroke: 1px rgba(18,19,15,.24); letter-spacing: -.02em;
+}
+.method h3 { margin: 0 0 10px; font-family: var(--serif); font-size: 22px; line-height: 1.35; color: var(--ink); letter-spacing: -.02em; }
+.method p { margin: 0; color: var(--text); font-size: 14px; line-height: 1.85; }
+
+.contact-cta {
+  position: relative; z-index: 1; width: min(100% - 48px, 1360px); margin: 72px auto 0;
+  padding: clamp(24px, 3.4vw, 40px); border: 1px solid var(--line-strong); border-radius: 22px;
+  background: var(--panel); box-shadow: var(--shadow);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px;
+}
+.contact-cta .cta-copy h3 {
+  margin: 6px 0 8px; font-family: var(--serif); color: var(--ink);
+  font-size: clamp(22px, 2.8vw, 34px); line-height: 1.3; font-weight: 700; letter-spacing: -.02em;
+}
+.contact-cta .cta-copy p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.contact-cta .cta-kicker { margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--accent); }
+.contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-links a, .contact-links span {
+  min-height: 44px; padding: 11px 16px; border: 1px solid var(--line);
+  border-radius: 999px; display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 11px; color: var(--text); text-decoration: none;
+  transition: border-color .25s ease, color .25s ease, transform .25s ease;
+}
+.contact-links a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.contact-links a.primary { border-color: var(--accent); background: var(--accent); color: #fff; font-weight: 600; }
+.contact-links a.primary:hover { color: #fff; }
+.contact-links b { color: var(--accent); font-weight: 400; }
+
+footer {
+  position: relative; z-index: 1; width: min(100% - 48px, 1360px); margin: 64px auto 0;
+  padding: 24px 0 48px; border-top: 1px solid var(--line-strong);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px;
+  color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .05em; line-height: 1.8;
+}
+
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; align-items: start; gap: 40px; }
+  .flight { width: 100%; max-width: 680px; }
+  .chain-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chain-card:not(:last-child)::after { display: none; }
+  .chain-card:last-child { grid-column: 1 / -1; }
+  .overview-panels { grid-template-columns: 1fr; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .detail-side { position: static; }
+  .guides { display: none; }
+}
+@media (max-width: 640px) {
+  .site-head { flex-wrap: wrap; padding: 12px 16px; }
+  .brand { order: 1; }
+  .head-actions { order: 2; }
+  .cat-nav { order: 3; flex: 0 0 100%; width: 100%; padding-top: 4px; }
+  .hero, section, footer { width: min(100% - 32px, 1360px); }
+  .hero { padding: 48px 0 40px; }
+  .hero h1 { font-size: clamp(34px, 10vw, 48px); }
+  .flight-head { padding: 14px 16px; }
+  .flight-row { padding: 12px 16px; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; }
+  .sec-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .chain-row { grid-template-columns: 1fr; }
+  .chain-card { min-height: 0; }
+  .chain-card:last-child { grid-column: auto; }
+  .overview-panels { grid-template-columns: 1fr; }
+  .panel { padding: 24px 20px; }
+  .detail-top { flex-direction: column; gap: 16px; }
+  .detail-id { gap: 16px; }
+  .detail-letter { font-size: clamp(64px, 18vw, 96px); }
+  .detail-grid { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: 1fr; }
+  .duo { grid-template-columns: 1fr; }
+  .methods { grid-template-columns: 1fr; }
+  .method { padding: 24px 20px; min-height: 0; }
+  .closing { padding-top: 64px; }
+  .sec-note { max-width: none; }
+  footer { margin-top: 48px; padding-bottom: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ticker-track { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .detail.swap { animation: none; }
+  .tour-bar span.run { animation: none; width: 100%; }
+  .chain-card, .btn-primary, .btn-ghost { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="tour-bar" aria-hidden="true"><span id="tourFill"></span></div>
+<div class="guides" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span>Media Selection</span><span>Knowledge RAG</span><span>Review Workflow</span><span>Eval System</span><span>Inquiry Copilot</span><span>A → E / Portfolio 2026</span><span>Independent · AdOps Copilot</span>
+    </div>
+    <div class="ticker-group">
+      <span>Media Selection</span><span>Knowledge RAG</span><span>Review Workflow</span><span>Eval System</span><span>Inquiry Copilot</span><span>A → E / Portfolio 2026</span><span>Independent · AdOps Copilot</span>
+    </div>
+  </div>
+</div>
+
+<header class="site-head">
+  <a class="brand" href="#top" aria-label="回到顶部">
+    <strong>覃伟艺 · AI 产品经理</strong>
+    <span>PORTFOLIO / A–E CHAIN</span>
+  </a>
+  <nav class="cat-nav" aria-label="项目分类导航">
+    <button type="button" class="nav-btn" data-project="ALL" aria-pressed="true"><b>00</b>全链路</button>
+    <button type="button" class="nav-btn" data-project="A" aria-pressed="false"><b>A</b>选位决策</button>
+    <button type="button" class="nav-btn" data-project="B" aria-pressed="false"><b>B</b>知识增强</button>
+    <button type="button" class="nav-btn" data-project="C" aria-pressed="false"><b>C</b>工作流</button>
+    <button type="button" class="nav-btn" data-project="D" aria-pressed="false"><b>D</b>评测中台</button>
+    <button type="button" class="nav-btn" data-project="E" aria-pressed="false"><b>E</b>询盘 Copilot</button>
+    <button type="button" class="nav-btn nav-solo" data-project="F" aria-pressed="false"><b>独</b>投中诊断</button>
+  </nav>
+  <div class="head-actions">
+    <button type="button" class="util-btn js-tour" aria-label="自动巡览项目">▶ 自动巡览</button>
+    <button type="button" class="util-btn" id="fsBtn" aria-label="全屏展示">⛶ 全屏</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div>
+      <p class="kicker">AI Product Manager · Portfolio 2026</p>
+      <h1 id="heroTitle">从一块广告位，<br>长出一条<span class="grad">询盘闭环</span><br>的链路。</h1>
+      <p class="hero-lead">选位 → 知识 → 复盘 → 评测 → 询盘 Copilot。不是五个孤立的作品，而是一条从广告投放业务里长出来的能力链：每一步都在给下一步交底，每个读数都能回到冻结报告。另有独立项目 AdOps Copilot · 投中诊断助手，单独陈列、不并入闭环。</p>
+      <div class="recruit-brief" aria-label="招聘方速览">
+        <p class="rb-top">FOR RECRUITERS · 给招聘方的 30 秒</p>
+        <p class="rb-pitch">4 年广告营销一线 → 独立转型 <em>AI 应用 / 大模型产品经理</em>。不是教程 Demo：真实投放台账、真实客户线索、真实成交，五个项目长在同一条业务链上。</p>
+        <div class="rb-grid">
+          <div class="rb-cell"><b>¥766.7万</b><span>真实投放台账 · 458 笔 / 242 客户</span></div>
+          <div class="rb-cell"><b>11 条 / 5 单</b><span>线上真实客户留资 / 已成交</span></div>
+          <div class="rb-cell"><b>682 点位</b><span>线上选位系统真实在跑</span></div>
+          <div class="rb-cell"><b>5+1 个</b><span>5 项目闭环 + 1 独立项目</span></div>
+        </div>
+        <p class="rb-foot">口径：5 单成交是业务转化、非 AI 建议采纳率；评测数字来自冻结快照与线上后台，分母不同不相减，未实测项留白。</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#stage">查看全链路 <span aria-hidden="true">↓</span></a>
+        <button type="button" class="btn-ghost js-tour">▶ 自动巡览</button>
+      </div>
+      <ul class="hero-facts" aria-label="作品集特征">
+        <li>¥766.7万 真实业务底座</li><li>11 线索 / 5 单成交 · A</li><li>+6.5 受控涨分 · B</li><li>0/12 人工干预 · C</li><li>41 次调用实测 · E</li>
+      </ul>
+    </div>
+    <aside class="flight" aria-label="项目快速入口">
+      <div class="flight-head"><strong>FLIGHT BOARD / A→E</strong><span>OFFLINE EVAL</span></div>
+      <button type="button" class="flight-row" data-project="A">
+        <span class="flight-letter">A</span>
+        <span class="flight-name"><strong>媒体选位助手</strong><span>MEDIA SELECTION</span></span>
+        <span class="flight-metric"><b>11 线索 / 5 单</b><i>682 点位 · 真实成交</i></span>
+      </button>
+      <button type="button" class="flight-row" data-project="B">
+        <span class="flight-letter">B</span>
+        <span class="flight-name"><strong>广告点位 RAG 知识库</strong><span>KNOWLEDGE RAG</span></span>
+        <span class="flight-metric"><b>+6.5 受控</b><i>已冻结</i></span>
+      </button>
+      <button type="button" class="flight-row" data-project="C">
+        <span class="flight-letter">C</span>
+        <span class="flight-name"><strong>投放复盘 Agent</strong><span>REVIEW WORKFLOW</span></span>
+        <span class="flight-metric"><b>84/84 复算</b><i>已冻结</i></span>
+      </button>
+      <button type="button" class="flight-row" data-project="D">
+        <span class="flight-letter">D</span>
+        <span class="flight-name"><strong>评测体系 / 质量中台</strong><span>EVAL SYSTEM</span></span>
+        <span class="flight-metric"><b>22.5→29.0</b><i>已冻结</i></span>
+      </button>
+      <button type="button" class="flight-row" data-project="E">
+        <span class="flight-letter">E</span>
+        <span class="flight-name"><strong>询盘 Copilot</strong><span>投放服务 AGENT · 闭环收尾</span></span>
+        <span class="flight-metric"><b>85% / 25%</b><i>会话级 gold / system</i></span>
+      </button>
+      <button type="button" class="flight-row flight-solo" data-project="F">
+        <span class="flight-letter">独</span>
+        <span class="flight-name"><strong>AdOps Copilot</strong><span>投中诊断 · 独立项目</span></span>
+        <span class="flight-metric"><b>¥0.002392</b><i>150 次实测</i></span>
+      </button>
+    </aside>
+  </section>
+
+  <section id="stage" aria-label="项目全链路">
+    <div id="overview" class="view">
+      <div class="sec-head">
+        <div>
+          <p class="sec-label">01 / THE CHAIN</p>
+          <h2>五个项目，一条能力接力</h2>
+        </div>
+        <p class="sec-note">点任意一张卡进入项目详情，或用上方分类直达。所有读数取自各项目冻结报告；分母不同不可相减，未实测项如实留白。</p>
+      </div>
+
+      <div class="chain-row">
+        <button type="button" class="chain-card reveal" data-project="A" aria-pressed="false">
+          <span class="cc-top"><span class="cc-letter">A</span><span class="cc-index">01 / 05</span></span>
+          <p class="cc-cat">选位决策 / Media Selection</p>
+          <h3 class="cc-title">媒体选位助手</h3>
+          <span class="cc-metric"><strong>11 线索 / 5 单</strong><span>线上真实客户 · 4.480 人评 / 682 点位 · 5 单为业务转化非采纳率</span></span>
+          <span class="cc-go">进入项目 →</span>
+        </button>
+        <button type="button" class="chain-card reveal" data-project="B" aria-pressed="false">
+          <span class="cc-top"><span class="cc-letter">B</span><span class="cc-index">02 / 05</span></span>
+          <p class="cc-cat">知识增强 / Knowledge RAG</p>
+          <h3 class="cc-title">广告点位 RAG 知识库</h3>
+          <span class="cc-metric"><strong>+6.5 受控增益</strong><span>上下文 −62% · 合规断言 5/5</span></span>
+          <span class="cc-go">进入项目 →</span>
+        </button>
+        <button type="button" class="chain-card reveal" data-project="C" aria-pressed="false">
+          <span class="cc-top"><span class="cc-letter">C</span><span class="cc-index">03 / 05</span></span>
+          <p class="cc-cat">工作流编排 / Workflow</p>
+          <h3 class="cc-title">投放复盘 Agent</h3>
+          <span class="cc-metric"><strong>84/84 复算一致</strong><span>9 节点编排 · 人工干预 0/12</span></span>
+          <span class="cc-go">进入项目 →</span>
+        </button>
+        <button type="button" class="chain-card reveal" data-project="D" aria-pressed="false">
+          <span class="cc-top"><span class="cc-letter">D</span><span class="cc-index">04 / 05</span></span>
+          <p class="cc-cat">评测中台 / Eval System</p>
+          <h3 class="cc-title">评测体系 / 质量中台</h3>
+          <span class="cc-metric"><strong>22.5 → 29.0</strong><span>五档裁判 · Po=1 / κ=1</span></span>
+          <span class="cc-go">进入项目 →</span>
+        </button>
+        <button type="button" class="chain-card reveal" data-project="E" aria-pressed="false">
+          <span class="cc-top"><span class="cc-letter">E</span><span class="cc-index">05 / 05</span></span>
+          <p class="cc-cat">自主 Agent / Inquiry Copilot</p>
+          <h3 class="cc-title">询盘 Copilot</h3>
+          <span class="cc-metric"><strong>85% / 25%</strong><span>会话级 gold / system 完成率</span></span>
+          <span class="cc-go">进入项目 →</span>
+        </button>
+      </div>
+
+      <div class="solo-band reveal">
+        <div class="solo-band-head">
+          <span class="solo-label">独立项目 · 不在 A–E 闭环内</span>
+          <span class="cc-index">STANDALONE / 01</span>
+        </div>
+        <button type="button" class="solo-card" data-project="F" aria-pressed="false">
+          <span class="solo-letter">F</span>
+          <span class="solo-body">
+            <span class="cc-cat">投中诊断 / AdOps Copilot</span>
+            <strong class="cc-title">AdOps Copilot · 投中诊断助手</strong>
+            <span class="solo-desc">有状态图 + MCP 三工具 + 三 Agent 并行裁决 + 人工确认门控；与 A–E 询盘闭环无依赖，单独立项、单独取证。</span>
+          </span>
+          <span class="solo-metric"><b>¥0.002392</b><i>150 次实测 p50</i></span>
+          <span class="cc-go">进入项目 →</span>
+        </button>
+      </div>
+
+      <div class="overview-panels">
+        <div class="panel reveal">
+          <p class="panel-kicker">WHY THIS ORDER</p>
+          <p class="panel-quote">不是五个 Demo，<br>是一条能力接力。</p>
+          <p>A 先解决“怎么选”，B 回答“凭什么信”，C 承接“投完怎么算”，D 定义“怎么判断好坏”，E 才走到“客户来询盘能不能自己接住，接不住时体面转人工”。前四个项目的证据与纪律，正好成为第五个项目的底座。</p>
+        </div>
+        <div class="panel reveal">
+          <p class="panel-kicker">CAPABILITY RELAY</p>
+          <ul class="relay-list">
+            <li><b>A</b><span>把模糊需求收敛成可解释、可复算的点位组合</span></li>
+            <li><b>B</b><span>让每条知识建议都有出处，并且敢拒绝编造</span></li>
+            <li><b>C</b><span>用显式编排替代静默失效，84/84 复算一致</span></li>
+            <li><b>D</b><span>先定义“好”，再用同一把尺子量每个版本</span></li>
+            <li><b>E</b><span>不确定性下自主选工具、能体面转人工，把对客询盘做成可控闭环</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="detail" class="view detail" hidden>
+      <div class="detail-top">
+        <div class="detail-id">
+          <div class="detail-letter" id="dLetter" aria-hidden="true">A</div>
+          <div class="detail-head">
+            <p class="detail-meta" id="dMeta">PROJECT 01 · 选位决策</p>
+            <h2 class="detail-title" id="dTitle">媒体选位助手</h2>
+            <p class="detail-line" id="dLine"></p>
+          </div>
+        </div>
+        <div class="detail-count"><strong id="dNo">01</strong><span id="dTotal">/ 05</span></div>
+      </div>
+
+      <div class="detail-grid">
+        <aside class="detail-side">
+          <p class="side-kicker" id="dEn">MEDIA SELECTION</p>
+          <p class="detail-intro" id="dIntro"></p>
+          <blockquote class="detail-quote" id="dQuote"></blockquote>
+          <p class="evidence" id="dEvidence"></p>
+          <button type="button" class="back-btn" data-project="ALL">← 返回全链路</button>
+        </aside>
+
+        <div class="detail-main">
+          <div class="t-block">
+            <p class="t-kicker">01 / PROBLEM</p>
+            <p id="dProblem"></p>
+          </div>
+          <div class="t-block">
+            <p class="t-kicker">02 / ACTION</p>
+            <ul class="action-list" id="dActions"></ul>
+          </div>
+          <div class="metrics" id="dMetrics" aria-label="关键读数"></div>
+          <div class="duo">
+            <div class="t-block">
+              <p class="t-kicker">03 / TRADE-OFF</p>
+              <p id="dDecision"></p>
+            </div>
+            <div class="t-block t-boundary">
+              <p class="t-kicker">04 / BOUNDARY</p>
+              <p id="dBoundary"></p>
+            </div>
+          </div>
+          <div class="pager">
+            <button type="button" data-project="PREV">← 上一项目</button>
+            <button type="button" data-project="NEXT">下一项目 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="methodTitle">
+    <div class="sec-head">
+      <div>
+        <p class="sec-label">02 / HOW I WORK</p>
+        <h2 id="methodTitle">作品集之外，一套做产品的方法</h2>
+      </div>
+      <p class="sec-note">好的结果可能来自运气，可复用的方法不是。四个习惯贯穿 A–E 闭环与独立项目 AdOps Copilot。</p>
+    </div>
+    <div class="methods">
+      <article class="method reveal">
+        <div class="method-num">01</div>
+        <h3>先定尺子，再动手</h3>
+        <p>评测口径、评测集与冻结声明先锁定；fresh holdout 只首测一次。没有尺子就动手，分数只是自我安慰。</p>
+      </article>
+      <article class="method reveal">
+        <div class="method-num">02</div>
+        <h3>唯一变量，先冻结再跑</h3>
+        <p>受控对照每次只动一个变量；≤2 分噪声带内不下结论。四条不做全程冻结：不调阈值、不调 Top-K、不改裁判口径、不扩字段。</p>
+      </article>
+      <article class="method reveal">
+        <div class="method-num">03</div>
+        <h3>诚实的坏消息更值钱</h3>
+        <p>主动量化单轮 76.67% → 多轮 25% 的 60pt 落差，也写下 LLM 0.93 高置信判错。未实测项留白，不拿单轮分冒充多轮。</p>
+      </article>
+      <article class="method reveal">
+        <div class="method-num">04</div>
+        <h3>成本要算到能对话</h3>
+        <p>15,217 tokens 实测，拆到缓存命中 / 未命中 / 输出，按官方定价页与峰谷时段给区间：约 0.0124 元，也标注模型名映射的不确定。</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<section class="contact-cta reveal" aria-labelledby="ctaTitle">
+  <div class="cta-copy">
+    <p class="cta-kicker">LET'S TALK · 招聘方直达</p>
+    <h3 id="ctaTitle">如果你在招「懂业务的 AI 产品经理」，我们聊 30 分钟。</h3>
+    <p>深圳 · 接受工作地分配 · 4 年广告营销一线转型 AI 应用 / 大模型 PM</p>
+  </div>
+  <div class="contact-links">
+    <a class="primary" href="mailto:1072641477@qq.com?subject=AI%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E5%B2%97%E4%BD%8D%E9%9D%A2%E8%AF%95%E9%82%80%E8%AF%B7%20%C2%B7%20%E8%96%A4%E4%BC%9F%E8%89%BA">✉ 邮件约面</a>
+    <a href="https://github.com/LJ-AI-qwy/ai-pm-LJ" target="_blank" rel="noopener"><b>GH</b> GitHub 证据</a>
+    <a href="https://qwy-ai-pm-portfolio-v2.app.workbuddy.host/?sharecode=P6AP7Q5V4E" target="_blank" rel="noopener"><b>WEB</b> 在线版</a>
+    <span><b>TEL</b> 14777857807</span>
+  </div>
+</section>
+
+<footer>
+  <span>覃伟艺 · AI 产品经理 · 应聘腾讯 AI 产品经理</span>
+  <span>数字来自冻结快照与线上后台 · 5 单为业务转化非采纳率 · 分母不同不相减 · 未实测项留白</span>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.className += " js";
+
+  var ORDER = ["A", "B", "C", "D", "E"];
+  var PROJECTS = {
+    A: {
+      letter: "A", no: "01", category: "选位决策", en: "MEDIA SELECTION",
+      title: "媒体选位助手",
+      line: "把客户一句模糊需求，收敛成可解释、可复算的点位组合。",
+      intro: "面向广告主与媒介的线上选位产品：输入区域、预算、媒体类型，输出可解释、可复算的点位建议，并把“答不出”变成明确状态。",
+      problem: "客户只会说“港北、电梯、想投三个月”，说不清 CPM 与档期；选位依赖人工经验，答案难解释，边界问题还容易被编一个方案糊过去。",
+      actions: [
+        "把选位拆成点位、预算、档期、媒体类型多层约束，规则先行，每一步结果都能解释。",
+        "建立 50×4 维独立人评、840 条回归用例与六门禁，把“选得对不对”变成可复测指标。",
+        "用无答案率与首字时延埋点守住体验：答不出就明确说答不出，不编造方案。",
+        "产品在线真实运行：后台沉淀 11 条真实客户留资、5 单已成交，客户备注写明上刊日期；台账按批次号 + 时间戳留痕、一键可还原。"
+      ],
+      metrics: [
+        ["11 / 5", "线上真实客户留资 / 成交"],
+        ["682", "线上可投点位"],
+        ["4.480", "独立人评 · 50×4 维"],
+        ["7.7%", "无答案率 · 1/13"]
+      ],
+      decision: "不追“全自动最优解”，先保可解释、可复算、不编造；5 单是业务成交、不是 AI 建议采纳率，采纳率无对照不填。",
+      boundary: "5 单为业务转化、非采纳率（无人工决策对照与分母）；换模型掉点与 token 单价本轮未实测（网关不返 usage），由 E 承接成本治理；灰度放量、线上告警、事故复盘无原始记录，不冒充。",
+      quote: "选位不是把点位排个序，是把客户的模糊需求变成能负责的约束。",
+      evidence: "证据锚点：11 条真实留资 / 5 单成交 / 682 点位 / 4.480 人评 / 913–1303ms / 三路径留痕可还原。注：5 单为业务转化，非 AI 建议采纳率。"
+    },
+    B: {
+      letter: "B", no: "02", category: "知识增强", en: "KNOWLEDGE RAG",
+      title: "广告点位 RAG 知识库",
+      line: "让每条建议都有出处，也敢对越界问题说不。",
+      intro: "把投放知识、点位口径与合规边界做成可检索、可引用、可拒答的知识库；不追求“答得像”，只追求“答得有出处”。",
+      problem: "投放知识散落在文档、口径与案例里；通用 RAG 容易“答得像”却没有出处，遇到边界与对抗问题还会编造。",
+      actions: [
+        "用 V1→V2 受控对照只动“分块”这一个变量，看到 +6.5 的真实增益，而不是堆模型。",
+        "把上下文从 1394 压到 537（−62%），同时保持召回 1.00，让回答更稳、更省。",
+        "把合规与边界写成断言验收：合规断言 1/5→5/5；双人标注 Po=1、κ=1.00，统一口径。"
+      ],
+      metrics: [
+        ["+6.5", "受控对照增益 · 唯一变量=分块"],
+        ["−62%", "上下文体积 · 1394→537"],
+        ["5/5", "合规断言 · 由 1/5 提升"],
+        ["κ=1.00", "双人标注一致性 · Po=1"]
+      ],
+      decision: "两版召回率都是 1.00 时，不为了“换而换”模型；把力气花在出处、拒答与边界上。",
+      boundary: "边界层 1/10、对抗层编造 1 仍未解；前瞻式 T08（先设目标再改）未做。",
+      quote: "RAG 的护城河不是接上向量库，是每条答案都能回溯到出处，并且敢说不知道。",
+      evidence: "证据锚点：V1→V2 受控 +6.5 / 召回 1.00 / 合规断言 1/5→5/5 / 单份 83.3"
+    },
+    C: {
+      letter: "C", no: "03", category: "工作流编排", en: "REVIEW WORKFLOW",
+      title: "投放复盘 Agent",
+      line: "用显式编排替代静默失效，让每个复盘数字都能对上。",
+      intro: "把投后复盘拆成 9 个显式节点：每一步输入输出可见、可复算、可追责，面向内部运营稳定交付八段复盘成稿。",
+      problem: "投放复盘靠人拉数、口径漂移、环节静默失败；看似跑完，数字却对不上，出问题也找不到是哪一步断了。",
+      actions: [
+        "把复盘拆成 9 个显式节点：每一步输入输出可见、可复算、可追责，替代黑盒静默失败。",
+        "84/84 复算一致、真实下钻 21 组、四项目数字隔离，保证复盘不被串数。",
+        "同一场景 4 轮实测人工干预 0/12，并形成八段复盘成稿与本人判定闭环。"
+      ],
+      metrics: [
+        ["9 节点", "Dify 显式编排"],
+        ["84/84", "复盘数字复算一致"],
+        ["21 组", "真实下钻场景"],
+        ["0/12", "人工干预 · 同一场景 4 轮"]
+      ],
+      decision: "不把确定性工作流包装成自主 Agent：轨迹明确为 WORKFLOW_STRUCTURED；0% 干预的三条口径已冻结（4 轮≠12 类、≠归因充分、≠自主推理）。",
+      boundary: "它仍是工作流，工具选择、兜底与接管率答不深；自主决策一环交给 E，C 的复盘能力成为 E 的 run_review 工具。",
+      quote: "工作流不怕被看穿，怕的是环节静默失效却没人知道。",
+      evidence: "证据锚点：9 节点 Dify 编排 / 84/84 复算 / 21 组下钻 / 八段成稿"
+    },
+    D: {
+      letter: "D", no: "04", category: "评测中台", en: "EVAL SYSTEM",
+      title: "评测体系 / 质量中台",
+      line: "先定义“好”，再让每个版本被同一把尺子量。",
+      intro: "把主观打分变成可复核的评测系统：五档裁判、断言优先、50 题四层评测集与降级预案，为 A–E 提供统一口径。",
+      problem: "主观打分容易漂移，版本“有没有变好”全凭感觉；没有统一尺子，改进就无法复利，跨项目数字也容易被混用。",
+      actions: [
+        "建立五档裁判、断言式验收与降级预案，把“好”拆成可以逐条核对的标准。",
+        "50 题四层评测集与 28/28 校验，统一跨项目评测口径，而不是重复造数。",
+        "22.5→29.0 复测验证改进可被复现，测试集一致性 Po=1、κ=1。"
+      ],
+      metrics: [
+        ["五档", "裁判分层"],
+        ["50 题", "四层评测集"],
+        ["Po=1 / κ=1", "标注一致性"],
+        ["22.5→29.0", "改进复测"]
+      ],
+      decision: "评测先定口径再看分；未实测项留白，不用好看数字代替证据，也不把回顾式评测说成前瞻闭环。",
+      boundary: "目前是回顾式闭环；前瞻闭环 T08（先设目标再改）与上线监控未做。",
+      quote: "评测不是打分表，是产品决策的反证系统。",
+      evidence: "证据锚点：五档裁判 / 50 题四层 / 28/28 校验 / 22.5→29.0 复测"
+    },
+    E: {
+      letter: "E", no: "05", category: "自主 Agent", en: "INQUIRY COPILOT · 投放服务 Agent",
+      title: "询盘 Copilot · 投放服务 Agent",
+      line: "不确定性下的可控自主：能自己选工具，也能体面转人工。",
+      intro: "把选位、知识、价格、复盘收进一个对客入口：识别意图、选择受控工具、维护多轮上下文、该转人工时带上完整交接包。",
+      problem: "客户一句大白话询盘要跨选位、知识、价格与复盘多个能力；单轮分类好看不代表多轮会话能走通，更没人算得清成本。",
+      actions: [
+        "M1 先定尺子：100 条真实问句分层盲标（gold 90/100），fresh 30 是唯一一次首测。",
+        "M2 纯规则基线 76.67%（23/30），7 条失败四类归因、3 张需求单；四条不做全程冻结。",
+        "v2.1 只在低置信分支加 LLM 兜底：同集对照 80%，净 +1 条 / +3.33 分；E-FR-14 高置信 0.93 判错，证明 LLM 不是银弹。",
+        "v3.1 会话级闭环：gold 85% vs system 25%，主动量化 60pt 落差；41 次调用 / 16 采纳救回 3 条会话；15,217 tokens ≈ 0.0124 元。"
+      ],
+      metrics: [
+        ["76.67%", "单轮 fresh 意图准确率"],
+        ["+3.33 分", "LLM 兜底净收益 · 受控对照"],
+        ["85% / 25%", "会话级 gold / system 完成率"],
+        ["≈ ¥0.0124", "41 次调用 · 15,217 tokens"]
+      ],
+      decision: "规则主干 + LLM 只兜低置信；LLM 只输出 Schema，经静态映射调 5 个受控工具，不直接改库；越界拒答不算接管。",
+      boundary: "60pt 落差根因是规则多轮续轮弱（41/76 低置信）与会话级 done 口径严，不是模型失效；20 条会话集 C 级可信度，未接真实投放 API；换模型对照未做。",
+      quote: "我分清单轮 benchmark 和多轮真实表现，不拿 76.67% 冒充 25%。",
+      evidence: "证据锚点：G/Q/AE/AF/AI 定稿 / 三版 V3 结果并存 / M2-4·V2-4·V3-5 全 PASS"
+    },
+    F: {
+      letter: "F", no: "独", category: "独立项目 · 投中诊断", en: "ADOPS COPILOT · 投中诊断助手",
+      title: "AdOps Copilot · 投中诊断助手",
+      line: "把固定复盘升级成有状态、可回放、带人工确认门控的投中诊断。",
+      intro: "独立于 A–E 询盘闭环的另一项目：C 的复盘是固定流程，真实投中诊断有多轮状态、条件分支和不可撤销动作。Vibe 探索 → LangGraph 有状态图 + MCP 三工具 + 三 Agent 并行裁决 + 人工确认门控，复用 C 的三 CSV，不造数。",
+      problem: "真实投中诊断有多轮状态、条件分支和不可撤销动作，固定编排不够；多 Agent 并行怎么裁决、每一步能不能回放、成本到底多少，都要有证据。",
+      actions: [
+        "阶段 0 Vibe 探索验证“有状态 + 条件分支 + 不可撤销动作”，构成阶段 1 立项依据。",
+        "阶段 1 LangGraph 6 节点轨迹、条件边、人工确认门控、每步可回放。",
+        "阶段 2 MCP 三工具 + 三 Agent 并行 + 协调者真裁决：7 节点轨迹、¥0.006294。",
+        "阶段 3 金额成本 150 次实测：p50 ¥0.002392 / p95 ¥0.003898 / 总 ¥0.372274；阶段 4 LlamaIndex + Chroma 重做检索，正常层 5/30 反而更差。"
+      ],
+      metrics: [
+        ["7 节点", "真实运行轨迹"],
+        ["¥0.002392", "单次成本 p50 · 150 次实测"],
+        ["3+1", "角色并行 + 协调者裁决"],
+        ["5 阶段", "0 / 1 / 3成本 / 2 / 4"]
+      ],
+      decision: "阶段 4 用框架重做检索效果反而更差——如实写“框架 ≠ 效果”，不冒充 BGE 神经向量；编排是实现选择，闭环要分层讲。",
+      boundary: "A2A、微调、多模态、可观测平台未实操；真实客户采纳率与上线效果未实测。空输出断言在 150 次实测中拦下 7 次静默失效。",
+      quote: "技术是被业务问题逼出来的，不是技术清单硬凑出来的。",
+      evidence: "证据锚点：7 节点轨迹 / 150 次成本实测 / p50 ¥0.002392 / 55 向量持久化 / 7 次静默失效拦截"
+    }
+  };
+
+  var overview = document.getElementById("overview");
+  var detail = document.getElementById("detail");
+  var stage = document.getElementById("stage");
+  var current = "ALL";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tourOn = false;
+  var tourTimer = null;
+  var tourIndex = 0;
+
+  function byId(id) { return document.getElementById(id); }
+  function clearNode(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
+
+  function fillDetail(p) {
+    byId("dLetter").textContent = p.letter;
+    byId("dMeta").textContent = "PROJECT " + p.no + " · " + p.category;
+    byId("dEn").textContent = p.en;
+    byId("dTitle").textContent = p.title;
+    byId("dLine").textContent = p.line;
+    byId("dIntro").textContent = p.intro;
+    byId("dProblem").textContent = p.problem;
+    byId("dDecision").textContent = p.decision;
+    byId("dBoundary").textContent = p.boundary;
+    byId("dQuote").textContent = "“" + p.quote + "”";
+    byId("dEvidence").textContent = p.evidence;
+    byId("dNo").textContent = p.no;
+    byId("dTotal").textContent = p.letter === "F" ? "/ 独立项目" : "/ 05";
+
+    var list = byId("dActions");
+    clearNode(list);
+    var i;
+    for (i = 0; i < p.actions.length; i++) {
+      var li = document.createElement("li");
+      li.textContent = p.actions[i];
+      list.appendChild(li);
+    }
+
+    var box = byId("dMetrics");
+    clearNode(box);
+    for (i = 0; i < p.metrics.length; i++) {
+      var cell = document.createElement("div");
+      cell.className = "metric";
+      var val = document.createElement("div");
+      val.className = "metric-v";
+      val.textContent = p.metrics[i][0];
+      var lab = document.createElement("div");
+      lab.className = "metric-l";
+      lab.textContent = p.metrics[i][1];
+      cell.appendChild(val);
+      cell.appendChild(lab);
+      box.appendChild(cell);
+    }
+  }
+
+  function updateNav(key) {
+    var navs = document.querySelectorAll(".nav-btn");
+    var i;
+    for (i = 0; i < navs.length; i++) {
+      navs[i].setAttribute("aria-pressed", navs[i].getAttribute("data-project") === key ? "true" : "false");
+    }
+    var cards = document.querySelectorAll(".chain-card, .solo-card");
+    for (i = 0; i < cards.length; i++) {
+      cards[i].setAttribute("aria-pressed", cards[i].getAttribute("data-project") === key ? "true" : "false");
+    }
+  }
+
+  function show(key, opts) {
+    opts = opts || {};
+    if (key !== "ALL" && !PROJECTS[key]) key = "ALL";
+    current = key;
+    updateNav(key);
+    if (key === "ALL") {
+      detail.hidden = true;
+      overview.hidden = false;
+    } else {
+      fillDetail(PROJECTS[key]);
+      overview.hidden = true;
+      detail.hidden = false;
+      detail.classList.remove("swap");
+      void detail.offsetWidth;
+      detail.classList.add("swap");
+    }
+    if (opts.hash !== false) {
+      var target = key === "ALL" ? "#chain" : "#" + key;
+      if (history.replaceState) history.replaceState(null, "", target);
+    }
+    if (opts.scroll && stage && stage.scrollIntoView) {
+      stage.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  function step(dir) {
+    if (current === "F") {
+      // 独立项目：上一→E（闭环收尾），下一→A（回到闭环起点）
+      show(dir > 0 ? "A" : "E", { scroll: true });
+      return;
+    }
+    if (current === "E" && dir > 0) {
+      show("F", { scroll: true });
+      return;
+    }
+    var idx = ORDER.indexOf(current);
+    if (idx < 0) idx = dir > 0 ? -1 : 0;
+    var next = ORDER[(idx + dir + ORDER.length) % ORDER.length];
+    show(next, { scroll: true });
+  }
+
+  function setTourUI() {
+    var btns = document.querySelectorAll(".js-tour");
+    var i;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].textContent = tourOn ? "■ 停止巡览" : "▶ 自动巡览";
+    }
+    if (tourOn) document.body.classList.add("tour-on");
+    else document.body.classList.remove("tour-on");
+  }
+
+  function restartBar() {
+    var bar = byId("tourFill");
+    if (!bar) return;
+    bar.classList.remove("run");
+    void bar.offsetWidth;
+    if (tourOn) bar.classList.add("run");
+  }
+
+  function tourNext() {
+    tourIndex = (tourIndex + 1) % ORDER.length;
+    show(ORDER[tourIndex], { scroll: false });
+    restartBar();
+  }
+
+  function startTour() {
+    if (tourOn) return;
+    tourOn = true;
+    tourIndex = 0;
+    setTourUI();
+    show("A", { scroll: true });
+    restartBar();
+    tourTimer = window.setInterval(tourNext, 9000);
+  }
+
+  function stopTour() {
+    if (!tourOn) return;
+    tourOn = false;
+    if (tourTimer) window.clearInterval(tourTimer);
+    tourTimer = null;
+    setTourUI();
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    while (el && el !== document) {
+      if (el.getAttribute && el.getAttribute("data-project")) break;
+      el = el.parentNode;
+    }
+    if (el && el !== document && el.getAttribute) {
+      var key = el.getAttribute("data-project");
+      if (key === "PREV") { stopTour(); step(-1); return; }
+      if (key === "NEXT") { stopTour(); step(1); return; }
+      if (PROJECTS[key] || key === "ALL") {
+        stopTour();
+        show(key, { scroll: true });
+        return;
+      }
+    }
+    var tourHit = e.target;
+    while (tourHit && tourHit !== document) {
+      if (tourHit.classList && tourHit.classList.contains("js-tour")) {
+        if (tourOn) stopTour(); else startTour();
+        return;
+      }
+      tourHit = tourHit.parentNode;
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === "ArrowRight") { stopTour(); step(1); }
+    if (e.key === "ArrowLeft") { stopTour(); step(-1); }
+    if (e.key === "Escape") { stopTour(); }
+  });
+
+  var fsBtn = byId("fsBtn");
+  if (fsBtn) {
+    fsBtn.addEventListener("click", function () {
+      try {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      } catch (err) {}
+    });
+    document.addEventListener("fullscreenchange", function () {
+      fsBtn.textContent = document.fullscreenElement ? "⛶ 退出全屏" : "⛶ 全屏";
+    });
+  }
+
+  var reveals = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    var r;
+    for (r = 0; r < reveals.length; r++) reveals[r].classList.add("in");
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      var i;
+      for (i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          entries[i].target.classList.add("in");
+          io.unobserve(entries[i].target);
+        }
+      }
+    }, { threshold: 0.12 });
+    for (r = 0; r < reveals.length; r++) io.observe(reveals[r]);
+  }
+
+  var hash = (window.location.hash || "").replace("#", "").toUpperCase();
+  if (PROJECTS[hash]) show(hash, { hash: false });
+  else show("ALL", { hash: false });
+})();
+</script>
+</body>
+</html>
